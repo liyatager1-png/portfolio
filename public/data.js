@@ -1,0 +1,319 @@
+/*
+  LIYA TAGER — portfolio content
+  ------------------------------------------------------------
+  Every work on the site lives in the WORKS list below.
+  The order of the list is the order on the home page.
+
+  To add a work: copy one block { ... }, give it a new "id",
+  put its images in /img and fill in the texts (en + he).
+
+  Block types inside "blocks":
+    { type: "image", src: "img/x.jpg", width: "full" | "content" }
+    { type: "pair",  items: ["img/a.jpg", "img/b.jpg"], width: "content" }
+    { type: "text",  label: {en,he}, text: {en,he} }
+    { type: "link",  url: "...", text: {en,he} }
+    { type: "videos", items: ["video/a.mp4", ...] }        (silent, looping)
+    { type: "film",  src: "video/x.mp4", poster: "img/x.jpg", label:{en,he} } (sound, opens full screen)
+    { type: "swatches", colors: ["#hex", ...] }
+*/
+
+const SITE = {
+  name: { en: "LIYA TAGER", he: "לייה תגר" },
+  email: "liyatager1@gmail.com",
+  whatsapp: "972546500170",
+  instagram: "visualiya_",
+  cv: "cv.pdf",
+  about: {
+    portrait: "img/portrait.jpg",
+    words: { en: ["UX/UI", "DESIGNER"], he: ["מעצבת", "UX/UI"] },
+    text: {
+      en: "3rd-year visual communication student at Shenkar. Open to junior / internship roles.",
+      he: "מעצבת UX/UI, סטודנטית שנה ג׳ לתקשורת חזותית בשנקר. פתוחה למשרות ג׳וניור / התמחות."
+    },
+    education: {
+      en: "B.Des Visual Communication, Shenkar\nTrack: Digital Products UX/UI",
+      he: "B.Des תקשורת חזותית, שנקר\nמסלול: מוצרים דיגיטליים UX/UI"
+    },
+    skills: {
+      en: "UX research · UI design · Prototyping · Design systems · Branding · Typography\nFigma · Adobe CC",
+      he: "מחקר UX · עיצוב UI · פרוטוטייפים · מערכות עיצוב · מיתוג · טיפוגרפיה\nFigma · Adobe CC"
+    }
+  }
+};
+
+const WORKS = [
+  {
+    id: "echo",
+    cover: "img/cover_echo.jpg",
+    card: "img/cover_echo.jpg",
+    title: { en: "ECHO", he: "ECHO" },
+    short: { en: "ECHO", he: "Echo" },
+    subtitle: { en: "A tracking app for a cut or bulk phase — iOS", he: "אפליקציית מעקב לתקופת חיטוב או מסה — iOS" },
+    meta: [
+      { k: { en: "TYPE", he: "סוג" }, v: { en: "Personal project, iOS app", he: "פרויקט אישי, אפליקציית iOS" } },
+      { k: { en: "ROLE", he: "תפקיד" }, v: { en: "Product, UX/UI, direction", he: "מוצר, UX/UI, הכוונה" } },
+      { k: { en: "STATUS", he: "סטטוס" }, v: { en: "Built — App Store review pending", he: "בנויה — ממתינה לאישור App Store" } },
+      { k: { en: "TOOLS", he: "כלים" }, v: { en: "Claude, Xcode, Supabase", he: "Claude, Xcode, Supabase" } }
+    ],
+    hero: "img/echo_hero.jpg",
+    overview: {
+      en: "It started with a real problem of mine: I couldn't see my cut visually, or tell if I was really moving toward my goal. Echo keeps everything I log — food, workouts and steps — and connects it all into one process.",
+      he: "התחלתי מבעיה אמיתית שלי: לא הצלחתי לראות את תהליך החיטוב שלי בצורה ויזואלית, ולדעת שאני באמת מתקדמת למטרה. Echo שומרת את כל מה שאני מזינה — אוכל, אימונים וצעדים — ומחברת הכול לתהליך אחד."
+    },
+    blocks: [
+      { type: "text", label: { en: "(02) THE RINGS", he: "(02) הטבעות" },
+        text: { en: "Every daily goal is a ring, with a timeline to the finish line. Log a meal in one tap, or with a photo.", he: "כל יעד יומי הוא טבעת, עם ציר זמן עד קו הסיום. תיעוד ארוחה בלחיצה אחת, או בצילום." } },
+      { type: "image", src: "img/echo_icon.jpg", width: "content" },
+      { type: "text", label: { en: "(03) PROCESS", he: "(03) התהליך" },
+        text: { en: "I designed and built the app myself, together with Claude (AI).", he: "עיצבתי ובניתי את האפליקציה בעצמי, יחד עם Claude (AI)." } },
+      { type: "film", src: "video/echo.mp4", poster: "img/echo_hero.jpg", label: { en: "WATCH THE VIDEO (SOUND ON)", he: "צפייה בסרטון (עם סאונד)" } }
+    ]
+  },
+  {
+    id: "barre",
+    cover: "img/cover_barre.jpg",
+    card: "img/cover_barre.jpg",
+    title: { en: "BARRE DANCE RETREAT", he: "Barre Dance — ריטריט ערב" },
+    short: { en: "BARRE DANCE", he: "Barre Dance" },
+    subtitle: { en: "Landing page (desktop) + mobile site", he: "דף נחיתה (דסקטופ) + אתר מובייל" },
+    meta: [
+      { k: { en: "COURSE", he: "קורס" }, v: { en: "Interactive 2, 2nd year — Shenkar", he: "אינטראקטיב 2, שנה ב׳ — שנקר" } },
+      { k: { en: "ROLE", he: "תפקיד" }, v: { en: "UX/UI design", he: "עיצוב UX/UI" } },
+      { k: { en: "FORMAT", he: "פורמט" }, v: { en: "Landing page, mobile site", he: "דף נחיתה, אתר מובייל" } },
+      { k: { en: "TOOLS", he: "כלים" }, v: { en: "Figma", he: "Figma" } }
+    ],
+    heroVideos: ["video/barre_1.mp4", "video/barre_2.mp4", "video/barre_3.mp4"],
+    overview: {
+      en: "A barre pilates evening retreat. A landing page for sign-ups, and a mobile site for after the event.",
+      he: "ריטריט ערב של פילאטיס בר. דף נחיתה להרשמה, ואתר מובייל להמשך אחרי האירוע."
+    },
+    blocks: []
+  },
+  {
+    id: "body",
+    cover: "img/body_stack.jpg",
+    card: "img/body_stack.jpg",
+    cardFit: "contain",
+    title: { en: "SPEAK THROUGH BODY", he: "שפת הגוף" },
+    short: { en: "SPEAK THROUGH BODY", he: "שפת הגוף" },
+    subtitle: { en: "A kit for creating movement and dance", he: "ערכה ליצירת תנועה וריקוד" },
+    meta: [
+      { k: { en: "CLIENT", he: "לקוחה" }, v: { en: "Keren Or dance studio", he: "הסטודיו למחול קרן אור" } },
+      { k: { en: "ROLE", he: "תפקיד" }, v: { en: "Concept, design, production", he: "קונספט, עיצוב, הפקה" } },
+      { k: { en: "FORMAT", he: "פורמט" }, v: { en: "Box, 4 card decks, booklet", he: "קופסה, 4 חפיסות, חוברת" } },
+      { k: { en: "FOR", he: "למי" }, v: { en: "Dancers of all ages", he: "רקדניות בכל הגילאים" } }
+    ],
+    hero: "img/body_hero.jpg",
+    overview: {
+      en: "A card kit for creating dance, made with the Keren Or dance studio. Four color-coded decks and a workbook.",
+      he: "ערכת קלפים ליצירת ריקוד, עבור הסטודיו למחול ״קרן אור״. ארבע חפיסות בצבעים וחוברת עבודה."
+    },
+    blocks: [
+      { type: "pair", items: ["img/body_cover.jpg", "img/body_stack.jpg"], width: "content", ratio: "natural" }
+    ]
+  },
+  {
+    id: "blond",
+    cover: "img/cover_blond.jpg",
+    card: "img/cover_blond.jpg",
+    title: { en: "BLOND — FRANK OCEAN", he: "בלונד — פרנק אושן" },
+    short: { en: "BLOND", he: "בלונד" },
+    subtitle: { en: "Vinyl cover, record label & lyrics booklet", he: "עטיפת תקליט, מדבקת תקליט וחוברת מילים" },
+    meta: [
+      { k: { en: "COURSE", he: "קורס" }, v: { en: "Typography, 1st year — Shenkar", he: "טיפוגרפיה, שנה א׳ — שנקר" } },
+      { k: { en: "ROLE", he: "תפקיד" }, v: { en: "Typography, layout", he: "טיפוגרפיה ועימוד" } },
+      { k: { en: "FORMAT", he: "פורמט" }, v: { en: "12\" sleeve, label, booklet", he: "עטיפה, מדבקה, חוברת" } },
+      { k: { en: "TYPE", he: "סוג" }, v: { en: "Print", he: "דפוס" } }
+    ],
+    hero: "img/blond_hero.jpg",
+    overview: {
+      en: "A Hebrew edition of Frank Ocean's Blond. The sky splits into columns, like lines of type, with birds flying across.",
+      he: "מהדורה עברית ל-Blond של פרנק אושן. השמיים מתחלקים לטורים, כמו שורות טקסט, וציפורים עפות ביניהם."
+    },
+    blocks: [
+      { type: "image", src: "img/blond_record.jpg", width: "content" },
+      { type: "image", src: "img/blond_booklet.jpg", width: "content" },
+      { type: "pair", items: ["img/blond_b6.jpg", "img/blond_b7.jpg"], width: "content" }
+    ]
+  },
+  {
+    id: "cinema",
+    cover: "img/cover_cinema.jpg",
+    card: "img/cover_cinema.jpg",
+    cardPos: "50% 2%",
+    title: { en: "CINEMA BOOKING", he: "הזמנת סרט בקולנוע" },
+    short: { en: "CINEMA BOOKING", he: "קולנוע" },
+    subtitle: { en: "Redesigning the movie ticket booking flow", he: "עיצוב מחדש לתהליך הזמנת סרט" },
+    meta: [
+      { k: { en: "TYPE", he: "סוג" }, v: { en: "Course project — Emotional Design, 3rd year", he: "פרויקט בקורס עיצוב רגשי, שנה ג׳" } },
+      { k: { en: "ROLE", he: "תפקיד" }, v: { en: "Research, UX/UI", he: "מחקר, UX/UI" } },
+      { k: { en: "FORMAT", he: "פורמט" }, v: { en: "Mobile app — warm-up exercise", he: "אפליקציית מובייל — תרגיל חימום" } },
+      { k: { en: "TOOLS", he: "כלים" }, v: { en: "Figma", he: "Figma" } }
+    ],
+    hero: "img/cinema_hero.jpg",
+    overview: {
+      en: "A redesign of the movie ticket booking flow, based on research into existing websites. My research shows that users don't get a full picture of the films playing, which makes discovering and choosing a film harder. I designed a wide view of every screening, organized by location and time.",
+      he: "עיצוב מחדש של תהליך הזמנת כרטיסים לקולנוע, על בסיס מחקר של האתרים הקיימים. המחקר שלי מראה שהמשתמש לא מקבל תמונה מלאה של הסרטים המוקרנים, ולכן מתקשה לגלות סרטים ולבחור. עיצבתי תצוגה רחבה של כל ההקרנות, מסודרת לפי מיקום ושעה."
+    },
+    blocks: [
+      { type: "text", label: { en: "(02) EVERY CHAIN", he: "(02) כל הרשתות" },
+        text: { en: "I also made a mock-up, applying my design and concept to Israel's leading cinema chains.", he: "עשיתי גם הדמיה, והלבשתי את העיצוב והקונספט שלי על רשתות הקולנוע המובילות בישראל." } },
+      { type: "image", src: "img/cinema_chains.jpg", width: "content" }
+    ]
+  },
+  {
+    id: "shabbat",
+    cover: "img/cover_shabbat.jpg",
+    card: "img/cover_shabbat.jpg",
+    cardPos: "50% 95%",
+    title: { en: "LE SHABBAT", he: "LE SHABBAT" },
+    short: { en: "LE SHABBAT", he: "Le Shabbat" },
+    subtitle: { en: "Responsive flower shop — mobile to desktop", he: "חנות פרחים רספונסיבית — ממובייל ועד דסקטופ" },
+    meta: [
+      { k: { en: "TYPE", he: "סוג" }, v: { en: "Brand + website", he: "מיתוג + אתר" } },
+      { k: { en: "ROLE", he: "תפקיד" }, v: { en: "Branding, UX/UI", he: "מיתוג, UX/UI" } },
+      { k: { en: "FORMAT", he: "פורמט" }, v: { en: "Responsive web, 360–1920", he: "אתר רספונסיבי, 360–1920" } },
+      { k: { en: "TOOLS", he: "כלים" }, v: { en: "Figma", he: "Figma" } }
+    ],
+    hero: "img/shabbat_hero.jpg",
+    overview: {
+      en: "A flower shop for the Shabbat table — name, logo and a responsive site, from 360px to 1920px.",
+      he: "חנות פרחים לשולחן השבת — שם, לוגו ואתר רספונסיבי, מ-360 ועד 1920 פיקסל."
+    },
+    blocks: [
+      { type: "image", src: "img/shabbat_desktop.jpg", width: "content" },
+      { type: "image", src: "img/shabbat_phones.jpg", width: "content" }
+    ]
+  },
+  {
+    id: "sticker",
+    cover: "img/cover_sticker.jpg",
+    card: "img/sticker_angle.jpg",
+    title: { en: "BRANDING STICKER MAKER", he: "Branding Sticker Maker" },
+    short: { en: "STICKER MAKER", he: "Sticker Maker" },
+    subtitle: { en: "A Figma Community asset", he: "אסט לקהילה של Figma" },
+    meta: [
+      { k: { en: "TYPE", he: "סוג" }, v: { en: "Figma Community asset", he: "אסט ל-Figma Community" } },
+      { k: { en: "ROLE", he: "תפקיד" }, v: { en: "Concept, UX, components", he: "קונספט, UX, קומפוננטות" } },
+      { k: { en: "FOR", he: "למי" }, v: { en: "Brands & small shops", he: "מותגים וחנויות קטנות" } },
+      { k: { en: "TOOLS", he: "כלים" }, v: { en: "Figma", he: "Figma" } }
+    ],
+    heroPair: ["img/sticker_front.jpg", "img/sticker_angle.jpg"],
+    overview: {
+      en: "A Figma file that turns any logo into print-ready branded stickers — no design skills needed.",
+      he: "קובץ פיגמה שהופך כל לוגו למדבקות ממותגות מוכנות להדפסה — בלי ידע בעיצוב."
+    },
+    overviewLink: { url: "https://www.figma.com/community/file/1655371542657209922/branding-stickers-asset", text: { en: "VIEW ON FIGMA COMMUNITY ↗", he: "לקובץ ב-Figma Community ↗" } },
+    blocks: [
+      { type: "image", src: "img/sticker_community.jpg", width: "content", link: "https://www.figma.com/community/file/1655371542657209922/branding-stickers-asset", framed: true, tight: true },
+      { type: "image", src: "img/sticker_steps.jpg", width: "content", tight: true }
+    ]
+  },
+  {
+    id: "window",
+    cover: "img/window_hero.jpg",
+    card: "img/window_hero.jpg",
+    title: { en: "THE VIEW FROM MY WINDOW", he: "הנוף מהחלון שלי" },
+    short: { en: "WINDOW VIEW", he: "הנוף מהחלון" },
+    subtitle: { en: "An acrylic painting in five colors taken from Van Gogh", he: "ציור אקריליק בחמישה גוונים מתוך ואן גוך" },
+    meta: [
+      { k: { en: "COURSE", he: "קורס" }, v: { en: "Illustration, 1st year, sem. B — Shenkar", he: "איור, שנה א׳, סמסטר ב׳ — שנקר" } },
+      { k: { en: "MEDIUM", he: "טכניקה" }, v: { en: "Acrylic", he: "אקריליק" } },
+      { k: { en: "PALETTE", he: "פלטה" }, v: { en: "5 colors from Van Gogh", he: "5 גוונים מתוך ואן גוך" } },
+      { k: { en: "SUBJECT", he: "נושא" }, v: { en: "The view from my window", he: "הנוף מהחלון שלי" } }
+    ],
+    hero: "img/window_hero.jpg",
+    overview: {
+      en: "A palette from Van Gogh's Wheat Field with Cypresses — then the view from my window in just five of its colors.",
+      he: "פלטה מתוך ״שדה חיטה עם ברושים״ של ואן גוך — ואז הנוף מהחלון שלי בחמישה צבעים בלבד."
+    },
+    blocks: [
+      { type: "text", label: null, text: { en: "Hand-mixed swatches; the five chosen are circled.", he: "דוגמיות שערבבתי ביד; החמש שנבחרו מוקפות." } },
+      { type: "pair", items: ["img/window_vg.jpg", "img/window_swatches.jpg"], width: "content" },
+      { type: "swatches", colors: ["#868a9b", "#46536e", "#889bb0", "#728970", "#b39d5f"] }
+    ]
+  },
+  {
+    id: "sixzeros",
+    cover: "img/cover_sixzeros.jpg",
+    card: "img/cover_sixzeros.jpg",
+    title: { en: "SIX ZEROS — TYPE HIERARCHY", he: "שישה אפסים — היררכיה טיפוגרפית" },
+    short: { en: "SIX ZEROS", he: "שישה אפסים" },
+    subtitle: { en: "Typographic composition", he: "קומפוזיציה טיפוגרפית" },
+    meta: [
+      { k: { en: "COURSE", he: "קורס" }, v: { en: "Typography, 1st year, sem. B — Shenkar", he: "טיפוגרפיה, שנה א׳, סמסטר ב׳ — שנקר" } },
+      { k: { en: "TYPE", he: "סוג" }, v: { en: "Typographic hierarchy", he: "היררכיה טיפוגרפית" } },
+      { k: { en: "FORMAT", he: "פורמט" }, v: { en: "A3 poster", he: "פוסטר A3" } },
+      { k: { en: "SERIES", he: "סדרה" }, v: { en: "\"Six Zeros\", dir. Nir Bergman", he: "״שישה אפסים״, בבימוי ניר ברגמן" } }
+    ],
+    hero: "img/sixzeros_hero.jpg",
+    overview: {
+      en: "One text, one hierarchy — built only with size, weight, direction and spacing.",
+      he: "טקסט אחד בהיררכיה טיפוגרפית — רק גודל, משקל, כיוון ומרווח."
+    },
+    blocks: []
+  },
+  {
+    id: "salon",
+    cover: "img/cover_salon.jpg",
+    card: "img/cover_salon.jpg",
+    title: { en: "SALON TOOLS — BAUHAUS", he: "כלי ספרית — באוהאוס" },
+    short: { en: "SALON TOOLS", he: "כלי ספרית" },
+    subtitle: { en: "A series of objects in the spirit of an art movement", he: "סדרת אובייקטים בהשראת זרם אומנותי" },
+    meta: [
+      { k: { en: "COURSE", he: "קורס" }, v: { en: "Graphic Design, 1st year, sem. B — Shenkar", he: "עיצוב גרפי, שנה א׳, סמסטר ב׳ — שנקר" } },
+      { k: { en: "TYPE", he: "סוג" }, v: { en: "Final project — object series", he: "הגשה סופית — סדרת אובייקטים" } },
+      { k: { en: "MOVEMENT", he: "זרם" }, v: { en: "Bauhaus", he: "באוהאוס" } },
+      { k: { en: "FORMAT", he: "פורמט" }, v: { en: "Poster, 9 objects", he: "פוסטר, 9 אובייקטים" } }
+    ],
+    hero: "img/salon_hero.jpg",
+    overview: {
+      en: "Nine hair salon tools, redrawn in the language of the Bauhaus.",
+      he: "תשעה כלים של ספרית, מעוצבים מחדש בשפת הבאוהאוס."
+    },
+    blocks: []
+  },
+  {
+    id: "eyelash",
+    cover: "img/cover_eyelash.jpg",
+    card: "img/cover_eyelash.jpg",
+    title: { en: "EYELASH CURLER — 40 SIGNS", he: "מעגל ריסים — 40 סימנים" },
+    short: { en: "EYELASH CURLER", he: "מעגל ריסים" },
+    subtitle: { en: "Researching an everyday object and turning it into a sign system", he: "חקירה של חפץ יומיומי והפיכתו למערכת סימנים" },
+    meta: [
+      { k: { en: "COURSE", he: "קורס" }, v: { en: "Graphic Design, 1st year, sem. A — Shenkar", he: "עיצוב גרפי, שנה א׳, סמסטר א׳ — שנקר" } },
+      { k: { en: "TYPE", he: "סוג" }, v: { en: "Final project — object research", he: "הגשה סופית — חקירת חפץ" } },
+      { k: { en: "OBJECT", he: "חפץ" }, v: { en: "Eyelash curler", he: "מעגל ריסים" } },
+      { k: { en: "OUTPUT", he: "תוצר" }, v: { en: "40 new signs", he: "40 סימנים חדשים" } }
+    ],
+    hero: "img/eyelash_hero.jpg",
+    overview: {
+      en: "An eyelash curler, broken into parts and rebuilt as 40 new signs.",
+      he: "מעגל ריסים, מפורק לחלקים ונבנה מחדש כ-40 סימנים חדשים."
+    },
+    blocks: []
+  },
+  {
+    id: "poster3d",
+    cover: "img/cover_poster3d.jpg",
+    card: "img/cover_poster3d.jpg",
+    title: { en: "3D POSTER — MÜLLER-BROCKMANN", he: "פוסטר תלת-ממדי — מילר-ברוקמן" },
+    short: { en: "3D POSTER", he: "פוסטר תלת-ממדי" },
+    subtitle: { en: "A three-dimensional interpretation of a two-dimensional poster", he: "פרשנות תלת-ממדית לפוסטר דו-ממדי" },
+    meta: [
+      { k: { en: "COURSE", he: "קורס" }, v: { en: "Graphic Design, 1st year — Shenkar", he: "עיצוב גרפי, שנה א׳ — שנקר" } },
+      { k: { en: "TYPE", he: "סוג" }, v: { en: "3D interpretation", he: "פרשנות תלת-ממדית" } },
+      { k: { en: "SOURCE", he: "מקור" }, v: { en: "Josef Müller-Brockmann, musica viva", he: "יוזף מילר-ברוקמן, musica viva" } },
+      { k: { en: "FORMAT", he: "פורמט" }, v: { en: "Poster, 3D model, video", he: "פוסטר, מודל, וידאו" } }
+    ],
+    hero: "img/poster3d_hero.jpg",
+    overview: {
+      en: "A Müller-Brockmann musica viva poster, rebuilt as a physical model with real depth and shadow.",
+      he: "פוסטר musica viva של מילר-ברוקמן, שנבנה מחדש כמודל פיזי עם עומק וצל אמיתיים."
+    },
+    overviewLink: { url: "https://youtu.be/aLfJ-9IhDkM", text: { en: "WATCH THE VIDEO ↗", he: "לצפייה בסרטון ↗" } },
+    blocks: [
+      { type: "image", src: "img/poster3d_process.jpg", width: "content" }
+    ]
+  }
+];

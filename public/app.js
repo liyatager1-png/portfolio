@@ -1,0 +1,127 @@
+(function(){
+  const app = document.getElementById('app');
+  const UI = {
+    about:{en:'ABOUT',he:'אודות'}, back:{en:'BACK',he:'חזרה'},
+    overview:{en:'(OVERVIEW)',he:'(על הפרויקט)'},
+    education:{en:'(EDUCATION)',he:'(השכלה)'}, skills:{en:'(SKILLS)',he:'(כישורים)'}, contact:{en:'(CONTACT)',he:'(יצירת קשר)'}
+  };
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const ICONS = {
+    mail:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg>',
+    whatsapp:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.4 18.6z"/><path d="M9.2 8.6c.3-.6 1-.6 1.2 0l.5 1.3c.1.3 0 .6-.2.8l-.5.5c.6 1.2 1.6 2.2 2.8 2.8l.5-.5c.2-.2.5-.3.8-.2l1.3.5c.6.2.6.9 0 1.2-.8.5-1.9.6-2.8.1a8 8 0 0 1-3.9-3.9c-.4-.9-.3-2 .3-2.6z" fill="#fff" stroke="none"/></svg>',
+    instagram:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.2" cy="6.8" r=".6" fill="#fff"/></svg>',
+    cv:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h7.5l4 4v13h-11.5z"/><path d="M14 3.5v4h4M9.5 12.5h5M9.5 16h5"/></svg>'
+  };
+
+  // ---------- routing: #/en/ , #/he/work/echo , #/en/about ----------
+  function parse(){
+    const p = location.hash.replace(/^#\/?/,'').split('/').filter(Boolean);
+    let lang = p[0]==='he'||p[0]==='en' ? p.shift() : (localStorage.getItem('lang')||'en');
+    return {lang, page:p[0]||'home', id:p[1]};
+  }
+  const link = (lang,page,id) => '#/'+lang+(page==='home'?'/':'/'+page+(id?'/'+id:''));
+
+  function header(r){
+    const other = r.lang==='en'?'he':'en';
+    const here = r.page==='home'?link(other,'home'):link(other,r.page,r.id);
+    return `<header class="hdr"><div class="hdr-row">
+      <div class="hdr-side"><a class="pill ${r.page==='about'?'hidden':''}" href="${link(r.lang,'about')}">${UI.about[r.lang]}</a></div>
+      <a class="hdr-name" href="${link(r.lang,'home')}">${SITE.name[r.lang]}</a>
+      <div class="hdr-side end"><div class="lang" dir="ltr">
+        <a class="${r.lang==='en'?'on':''}" href="${r.lang==='en'?'#':here}">EN</a>
+        <a class="${r.lang==='he'?'on':''}" href="${r.lang==='he'?'#':here}">עב</a>
+      </div></div>
+    </div><div class="hdr-line"></div></header>`;
+  }
+
+  function home(r){
+    const L=r.lang;
+    const strip = WORKS.map(w=>`<a class="item" href="${link(L,'work',w.id)}"><span class="t">${esc(w.short[L])}</span><div class="c"><img src="${w.cover}" alt="${esc(w.short[L])}" loading="lazy"></div></a>`).join('');
+    const cards = WORKS.map((w,i)=>`<a class="card ${w.cardFit==='contain'?'contain':''}" href="${link(L,'work',w.id)}"><img src="${w.card}" alt="" loading="${i<2?'eager':'lazy'}" style="${w.cardPos?'object-position:'+w.cardPos:''}"><span>${esc(w.short[L])}</span></a>`).join('');
+    return `<main>
+      <div class="strip-wrap"><div class="strip">${strip}</div></div>
+      <div class="home-mobile"><div class="cards">${cards}</div><a class="about-big" href="${link(L,'about')}">${UI.about[L]}</a></div>
+    </main>`;
+  }
+
+  function backLink(L){ return `<a class="back" href="${link(L,'home')}"><span>${L==='he'?'→':'←'}</span><u>${UI.back[L]}</u></a>`; }
+
+  function block(b,L){
+    const cls = ['blk', b.width==='full'?'full':'', b.tight?'tight':'', b.framed?'framed':''].join(' ');
+    if(b.type==='image'){ const img=`<img src="${b.src}" alt="" loading="lazy">`; return `<div class="${cls}">${b.link?`<a href="${b.link}" target="_blank" rel="noopener">${img}</a>`:img}</div>`; }
+    if(b.type==='pair') return `<div class="${cls} pair ${b.ratio==='natural'?'natural':''}">${b.items.map(s=>`<img src="${s}" alt="" loading="lazy">`).join('')}</div>`;
+    if(b.type==='text') return `<div class="${cls}">${b.label?`<div class="lab">${esc(b.label[L])}</div>`:''}<p class="txt">${esc(b.text[L])}</p></div>`;
+    if(b.type==='link') return `<div class="${cls}"><a class="u-link" href="${b.url}" target="_blank" rel="noopener">${esc(b.text[L])}</a></div>`;
+    if(b.type==='swatches') return `<div class="${cls} tight"><div class="swatches">${b.colors.map(c=>`<i style="background:${c}"></i>`).join('')}</div></div>`;
+    if(b.type==='film') return `<div class="${cls}"><div class="film" data-src="${b.src}"><img src="${b.poster}" alt=""><span class="play"></span><span class="fl">${esc(b.label[L])}</span></div></div>`;
+    return '';
+  }
+
+  function work(r){
+    const L=r.lang, w=WORKS.find(x=>x.id===r.id); if(!w) return home(r);
+    let hero='';
+    if(w.heroVideos) hero=`<div class="p-hero videos">${w.heroVideos.map(v=>`<video src="${v}" autoplay muted loop playsinline preload="metadata"></video>`).join('')}</div>`;
+    else if(w.heroPair) hero=`<div class="p-hero pair">${w.heroPair.map(s=>`<img src="${s}" alt="">`).join('')}</div>`;
+    else hero=`<div class="p-hero"><img src="${w.hero}" alt="${esc(w.title[L])}"></div>`;
+    const meta = w.meta.map(m=>`<div><dt>${esc(m.k[L])}</dt><dd>${esc(m.v[L])}</dd></div>`).join('');
+    const ovLink = w.overviewLink?`<a class="ov-link" href="${w.overviewLink.url}" target="_blank" rel="noopener">${esc(w.overviewLink.text[L])}</a>`:'';
+    return `<main class="proj">
+      ${backLink(L)}
+      <h1 class="p-title">${esc(w.title[L])}</h1>
+      <p class="p-sub">${esc(w.subtitle[L])}</p>
+      <dl class="meta">${meta}</dl>
+      ${hero}
+      <section class="row"><div class="lab">${UI.overview[L]}</div><div class="body"><p class="ov-text">${esc(w.overview[L])}</p>${ovLink}</div></section>
+      <div class="blocks">${w.blocks.map(b=>block(b,L)).join('')}</div>
+      <div class="end-back">${backLink(L)}</div>
+      <div class="home-mobile"><a class="about-big" href="${link(L,'about')}">${UI.about[L]}</a></div>
+    </main>`;
+  }
+
+  function about(r){
+    const L=r.lang, A=SITE.about;
+    const c=[['mail','mailto:'+SITE.email],['whatsapp','https://wa.me/'+SITE.whatsapp],['instagram','https://www.instagram.com/'+SITE.instagram+'/'],['cv',SITE.cv]];
+    return `<main class="about">
+      <div class="ab-hero">
+        <h1 class="ab-words">${A.words[L].map(esc).join('<br>')}</h1>
+        <img class="ab-photo" src="${A.portrait}" alt="${esc(SITE.name[L])}">
+        <p class="ab-text">${esc(A.text[L])}</p>
+      </div>
+      <div class="ab-cols">
+        <div><h4>${UI.education[L]}</h4><p>${esc(A.education[L])}</p></div>
+        <div><h4>${UI.skills[L]}</h4><p>${esc(A.skills[L])}</p></div>
+        <div><h4>${UI.contact[L]}</h4><div class="contact">${c.map(([k,u])=>`<a href="${u}" target="_blank" rel="noopener" aria-label="${k}">${ICONS[k]}</a>`).join('')}</div></div>
+      </div>
+    </main>`;
+  }
+
+  const scrollMem = {};
+  let last = null;
+  function render(){
+    const r=parse();
+    if(last && last.page==='home') scrollMem[last.lang]=window.scrollY;
+    localStorage.setItem('lang',r.lang);
+    document.documentElement.lang=r.lang; document.documentElement.dir=r.lang==='he'?'rtl':'ltr';
+    const view = r.page==='work'?work(r):r.page==='about'?about(r):home(r);
+    app.innerHTML = header(r)+view+`<div class="fs"><button class="x" aria-label="close">✕</button><video controls playsinline></video></div>`;
+    const w = r.page==='work'&&WORKS.find(x=>x.id===r.id);
+    document.title = (w? w.title[r.lang]+' — ':'')+SITE.name[r.lang];
+    window.scrollTo(0, r.page==='home' && scrollMem[r.lang] ? scrollMem[r.lang] : 0);
+    bind(); last=r;
+  }
+
+  function bind(){
+    const fs=app.querySelector('.fs'), v=fs.querySelector('video');
+    app.querySelectorAll('.film').forEach(f=>f.addEventListener('click',()=>{
+      v.src=f.dataset.src; v.currentTime=0; fs.classList.add('on'); v.muted=false; v.play().catch(()=>{});
+    }));
+    const close=()=>{v.pause(); fs.classList.remove('on');};
+    fs.querySelector('.x').addEventListener('click',close);
+    document.onkeydown=e=>{ if(e.key==='Escape') close(); };
+    app.querySelectorAll('.lang a').forEach(a=>{ if(a.getAttribute('href')==='#') a.addEventListener('click',e=>e.preventDefault()); });
+  }
+
+  window.addEventListener('hashchange',render);
+  if(!location.hash) history.replaceState(null,'',link(localStorage.getItem('lang')||'en','home'));
+  render();
+})();
