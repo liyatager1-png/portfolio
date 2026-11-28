@@ -51,6 +51,7 @@
     if(b.type==='image'){ const img=`<img src="${b.src}" alt="" loading="lazy">`; return `<div class="${cls}">${b.link?`<a href="${b.link}" target="_blank" rel="noopener">${img}</a>`:img}</div>`; }
     if(b.type==='pair') return `<div class="${cls} pair ${b.ratio==='natural'?'natural':''}">${b.items.map(s=>`<img src="${s}" alt="" loading="lazy">`).join('')}</div>`;
     if(b.type==='text') return `<div class="${cls}">${b.label?`<div class="lab">${esc(b.label[L])}</div>`:''}<p class="txt">${esc(b.text[L])}</p></div>`;
+    if(b.type==='row') return `<div class="${cls} row-imgs">${b.items.map(([src,r])=>`<img src="${src}" alt="" loading="lazy" style="flex:${r} 1 0;aspect-ratio:${r}">`).join('')}</div>`;
     if(b.type==='link') return `<div class="${cls}"><a class="u-link" href="${b.url}" target="_blank" rel="noopener">${esc(b.text[L])}</a></div>`;
     if(b.type==='swatches') return `<div class="${cls} tight"><div class="swatches">${b.colors.map(c=>`<i style="background:${c}"></i>`).join('')}</div></div>`;
     if(b.type==='loop') return `<div class="${cls} loop ${b.wide?'wide':''}"><video src="${b.src}" autoplay muted loop playsinline preload="metadata"></video></div>`;

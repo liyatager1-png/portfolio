@@ -16,6 +16,7 @@
     { type: "film",  src: "video/x.mp4", poster: "img/x.jpg", label:{en,he} } (sound, opens full screen)
     { type: "loop",  src: "video/x.mp4" }   (silent looping video, portrait size)
     { type: "swatches", colors: ["#hex", ...] }
+    { type: "row", items: [["img/a.jpg", ratio], ...] }  (side by side, same height on desktop; a column on phones)
 */
 
 const SITE = {
@@ -111,9 +112,7 @@ const WORKS = [
     },
     blocks: [
       { type: "loop", src: "video/body_box.mp4", wide: true, width: "full" },
-      { type: "image", src: "img/body_stack.jpg", width: "full" },
-      { type: "image", src: "img/body_booklet1.jpg", width: "full" },
-      { type: "image", src: "img/body_booklet2.jpg", width: "full" }
+      { type: "row", items: [["img/body_stack.jpg", 0.75], ["img/body_booklet1.jpg", 1.333], ["img/body_booklet2.jpg", 1.333]], width: "full" }
     ]
   },
   {
