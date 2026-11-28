@@ -111,7 +111,7 @@ const WORKS = [
       he: "ערכת קלפים ליצירת ריקוד, עבור הסטודיו למחול ״קרן אור״. ארבע חפיסות בצבעים וחוברת עבודה."
     },
     blocks: [
-      { type: "loop", src: "video/body_box.mp4", wide: true, width: "full" },
+      { type: "loop", src: "video/body_box.mp4", wide: true, width: "content" },
       { type: "row", items: [["img/body_stack.jpg", 0.75], ["img/body_booklet1.jpg", 1.333], ["img/body_booklet2.jpg", 1.333]], width: "full" }
     ]
   },
