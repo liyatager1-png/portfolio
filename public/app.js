@@ -47,7 +47,7 @@
   function backLink(L){ return `<a class="back" href="${link(L,'home')}"><span>${L==='he'?'→':'←'}</span><u>${UI.back[L]}</u></a>`; }
 
   function block(b,L){
-    const cls = ['blk', b.width==='full'?'full':'', b.tight?'tight':'', b.framed?'framed':''].join(' ');
+    const cls = ['blk', b.width==='full'?'full':'', b.width==='half'?'half':'', b.tight?'tight':'', b.framed?'framed':''].join(' ');
     if(b.type==='image'){ const img=`<img src="${b.src}" alt="" loading="lazy">`; return `<div class="${cls}">${b.link?`<a href="${b.link}" target="_blank" rel="noopener">${img}</a>`:img}</div>`; }
     if(b.type==='pair') return `<div class="${cls} pair ${b.ratio==='natural'?'natural':''}">${b.items.map(s=>`<img src="${s}" alt="" loading="lazy">`).join('')}</div>`;
     if(b.type==='text') return `<div class="${cls}">${b.label?`<div class="lab">${esc(b.label[L])}</div>`:''}<p class="txt">${esc(b.text[L])}</p></div>`;
