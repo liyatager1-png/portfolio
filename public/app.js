@@ -27,7 +27,7 @@
     return `<header class="hdr"><div class="hdr-row">
       <div class="hdr-side"><a class="pill ${r.page==='about'?'hidden':''}" href="${link(r.lang,'about')}">${UI.about[r.lang]}</a></div>
       <a class="hdr-name" href="${link(r.lang,'home')}">${SITE.name[r.lang]}</a>
-      <div class="hdr-side end"><div class="lang" dir="ltr">
+      <div class="hdr-side end"><div class="lang ${r.lang}" dir="ltr" data-to="${here}"><span class="knob"></span>
         <a class="${r.lang==='en'?'on':''}" href="${r.lang==='en'?'#':here}">EN</a>
         <a class="${r.lang==='he'?'on':''}" href="${r.lang==='he'?'#':here}">עב</a>
       </div></div>
@@ -96,6 +96,7 @@
   }
 
   const scrollMem = {};
+  let switching = false;
   let last = null;
   function render(){
     const r=parse();
@@ -108,6 +109,7 @@
     document.title = (w? w.title[r.lang]+' - ':'')+SITE.name[r.lang];
     window.scrollTo(0, r.page==='home' && scrollMem[r.lang] ? scrollMem[r.lang] : 0);
     bind(); last=r;
+    if(switching){ switching=false; document.body.classList.remove('switching'); document.body.classList.add('switched'); requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.remove('switched'))); }
   }
 
   function bind(){
@@ -118,7 +120,16 @@
     const close=()=>{v.pause(); fs.classList.remove('on');};
     fs.querySelector('.x').addEventListener('click',close);
     document.onkeydown=e=>{ if(e.key==='Escape') close(); };
-    app.querySelectorAll('.lang a').forEach(a=>{ if(a.getAttribute('href')==='#') a.addEventListener('click',e=>e.preventDefault()); });
+    const lang=app.querySelector('.lang');
+    lang.addEventListener('click',e=>{
+      e.preventDefault();
+      if(lang.classList.contains('busy')) return;
+      lang.classList.add('busy');
+      const toHe=lang.classList.contains('en');
+      lang.classList.toggle('en',!toHe); lang.classList.toggle('he',toHe);
+      document.body.classList.add('switching');
+      setTimeout(()=>{ switching=true; location.hash=lang.dataset.to; },320);
+    });
   }
 
   window.addEventListener('hashchange',render);

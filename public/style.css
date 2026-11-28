@@ -19,9 +19,17 @@ html[dir=rtl] .hdr-name{letter-spacing:.01em}
 .hdr-side.end{justify-content:flex-end}
 .pill{height:33px;padding:0 14px;border:1px solid var(--line);border-radius:999px;display:inline-flex;align-items:center;font-size:12px;font-weight:500;letter-spacing:.02em}
 .pill:hover{background:var(--ink);color:var(--bg)}
-.lang{height:33px;border:1px solid var(--line);border-radius:999px;display:inline-flex;align-items:center;padding:3px;gap:0;font-size:12px;font-weight:500}
-.lang a{height:27px;min-width:34px;padding:0 9px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center}
-.lang a.on{background:var(--ink);color:var(--bg)}
+.lang{position:relative;height:33px;border:1px solid var(--line);border-radius:999px;display:inline-flex;align-items:center;padding:3px;gap:0;font-size:12px;font-weight:500;cursor:pointer}
+.lang a{position:relative;z-index:1;height:27px;width:34px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;transition:color .3s}
+.lang .knob{position:absolute;top:3px;left:3px;width:34px;height:27px;border-radius:999px;background:var(--ink);transition:transform .32s cubic-bezier(.4,0,.2,1)}
+.lang.he .knob{transform:translateX(34px)}
+.lang.en a:first-of-type,.lang.he a:last-of-type{color:var(--bg)}
+main{transition:opacity .3s ease,transform .3s ease}
+body.switching main{opacity:0;transform:translateY(6px)}
+body.switched main{opacity:0;transform:translateY(-6px);transition:none}
+.hdr-name{transition:opacity .3s}
+body.switching .hdr-name{opacity:0}
+body.switched .hdr-name{opacity:0;transition:none}
 .hdr-line{max-width:var(--maxw);margin:22px auto 0;height:1px;background:var(--line)}
 .hidden{visibility:hidden}
 
@@ -150,4 +158,4 @@ html[dir=rtl] .hdr-name{font-weight:300;letter-spacing:.03em}
 html[dir=rtl] .p-title,html[dir=rtl] .ab-words,html[dir=rtl] .about-big{font-weight:300;letter-spacing:.02em}
 html[dir=rtl] .ov-text,html[dir=rtl] .blk .txt,html[dir=rtl] .ab-text{font-weight:300;line-height:1.6}
 html[dir=rtl] .p-sub,html[dir=rtl] .meta dd,html[dir=rtl] .ab-cols p{font-weight:400;line-height:1.6}
-html[dir=rtl] .pill,html[dir=rtl] .lang{font-weight:400}
+html[dir=rtl] .pill{font-weight:400}
