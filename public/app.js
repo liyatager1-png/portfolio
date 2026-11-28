@@ -105,7 +105,7 @@
     const view = r.page==='work'?work(r):r.page==='about'?about(r):home(r);
     app.innerHTML = header(r)+view+`<div class="fs"><button class="x" aria-label="close">✕</button><video controls playsinline></video></div>`;
     const w = r.page==='work'&&WORKS.find(x=>x.id===r.id);
-    document.title = (w? w.title[r.lang]+' — ':'')+SITE.name[r.lang];
+    document.title = (w? w.title[r.lang]+' - ':'')+SITE.name[r.lang];
     window.scrollTo(0, r.page==='home' && scrollMem[r.lang] ? scrollMem[r.lang] : 0);
     bind(); last=r;
   }

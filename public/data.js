@@ -1,5 +1,5 @@
 /*
-  LIYA TAGER — portfolio content
+  LIYA TAGER - portfolio content
   ------------------------------------------------------------
   Every work on the site lives in the WORKS list below.
   The order of the list is the order on the home page.
@@ -48,17 +48,17 @@ const WORKS = [
     card: "img/cover_echo.jpg",
     title: { en: "ECHO", he: "ECHO" },
     short: { en: "ECHO", he: "אקו" },
-    subtitle: { en: "A tracking app for a cut or bulk phase — iOS", he: "אפליקציית מעקב לתקופת חיטוב או מסה — iOS" },
+    subtitle: { en: "A tracking app for a cut or bulk phase - iOS", he: "אפליקציית מעקב לתקופת חיטוב או מסה - iOS" },
     meta: [
       { k: { en: "TYPE", he: "סוג" }, v: { en: "Personal project, iOS app", he: "פרויקט אישי, אפליקציית iOS" } },
       { k: { en: "ROLE", he: "תפקיד" }, v: { en: "Product, UX/UI, direction", he: "מוצר, UX/UI, הכוונה" } },
-      { k: { en: "STATUS", he: "סטטוס" }, v: { en: "Built — App Store review pending", he: "בנויה — ממתינה לאישור App Store" } },
+      { k: { en: "STATUS", he: "סטטוס" }, v: { en: "Built - App Store review pending", he: "בנויה - ממתינה לאישור App Store" } },
       { k: { en: "TOOLS", he: "כלים" }, v: { en: "Claude, Xcode, Supabase", he: "Claude, Xcode, Supabase" } }
     ],
     hero: "img/echo_hero.jpg",
     overview: {
-      en: "It started with a real problem of mine: I couldn't see my cut visually, or tell if I was really moving toward my goal. Echo keeps everything I log — food, workouts and steps — and connects it all into one process.",
-      he: "התחלתי מבעיה אמיתית שלי: לא הצלחתי לראות את תהליך החיטוב שלי בצורה ויזואלית, ולדעת שאני באמת מתקדמת למטרה. Echo שומרת את כל מה שאני מזינה — אוכל, אימונים וצעדים — ומחברת הכול לתהליך אחד."
+      en: "It started with a real problem of mine: I couldn't see my cut visually, or tell if I was really moving toward my goal. Echo keeps everything I log - food, workouts and steps - and connects it all into one process.",
+      he: "התחלתי מבעיה אמיתית שלי: לא הצלחתי לראות את תהליך החיטוב שלי בצורה ויזואלית, ולדעת שאני באמת מתקדמת למטרה. Echo שומרת את כל מה שאני מזינה - אוכל, אימונים וצעדים - ומחברת הכול לתהליך אחד."
     },
     blocks: [
       { type: "text", label: { en: "(02) THE RINGS", he: "(02) הטבעות" },
@@ -73,11 +73,11 @@ const WORKS = [
     id: "barre",
     cover: "img/cover_barre.jpg",
     card: "img/cover_barre.jpg",
-    title: { en: "BARRE DANCE RETREAT", he: "Barre Dance — ריטריט ערב" },
+    title: { en: "BARRE DANCE RETREAT", he: "Barre Dance - ריטריט ערב" },
     short: { en: "BARRE DANCE", he: "בר דאנס" },
     subtitle: { en: "Landing page (desktop) + mobile site", he: "דף נחיתה (דסקטופ) + אתר מובייל" },
     meta: [
-      { k: { en: "COURSE", he: "קורס" }, v: { en: "Interactive 2, 2nd year — Shenkar", he: "אינטראקטיב 2, שנה ב׳ — שנקר" } },
+      { k: { en: "COURSE", he: "קורס" }, v: { en: "Interactive 2, 2nd year - Shenkar", he: "אינטראקטיב 2, שנה ב׳ - שנקר" } },
       { k: { en: "ROLE", he: "תפקיד" }, v: { en: "UX/UI design", he: "עיצוב UX/UI" } },
       { k: { en: "FORMAT", he: "פורמט" }, v: { en: "Landing page, mobile site", he: "דף נחיתה, אתר מובייל" } },
       { k: { en: "TOOLS", he: "כלים" }, v: { en: "Figma", he: "Figma" } }
@@ -116,11 +116,11 @@ const WORKS = [
     id: "blond",
     cover: "img/cover_blond.jpg",
     card: "img/cover_blond.jpg",
-    title: { en: "BLOND — FRANK OCEAN", he: "בלונד — פרנק אושן" },
+    title: { en: "BLOND - FRANK OCEAN", he: "בלונד - פרנק אושן" },
     short: { en: "BLOND", he: "בלונד" },
     subtitle: { en: "Vinyl cover, record label & lyrics booklet", he: "עטיפת תקליט, מדבקת תקליט וחוברת מילים" },
     meta: [
-      { k: { en: "COURSE", he: "קורס" }, v: { en: "Typography, 1st year — Shenkar", he: "טיפוגרפיה, שנה א׳ — שנקר" } },
+      { k: { en: "COURSE", he: "קורס" }, v: { en: "Typography, 1st year - Shenkar", he: "טיפוגרפיה, שנה א׳ - שנקר" } },
       { k: { en: "ROLE", he: "תפקיד" }, v: { en: "Typography, layout", he: "טיפוגרפיה ועימוד" } },
       { k: { en: "FORMAT", he: "פורמט" }, v: { en: "12\" sleeve, label, booklet", he: "עטיפה, מדבקה, חוברת" } },
       { k: { en: "TYPE", he: "סוג" }, v: { en: "Print", he: "דפוס" } }
@@ -145,9 +145,9 @@ const WORKS = [
     short: { en: "CINEMA BOOKING", he: "קולנוע" },
     subtitle: { en: "Redesigning the movie ticket booking flow", he: "עיצוב מחדש לתהליך הזמנת סרט" },
     meta: [
-      { k: { en: "TYPE", he: "סוג" }, v: { en: "Course project — Emotional Design, 3rd year", he: "פרויקט בקורס עיצוב רגשי, שנה ג׳" } },
+      { k: { en: "TYPE", he: "סוג" }, v: { en: "Course project - Emotional Design, 3rd year", he: "פרויקט בקורס עיצוב רגשי, שנה ג׳" } },
       { k: { en: "ROLE", he: "תפקיד" }, v: { en: "Research, UX/UI", he: "מחקר, UX/UI" } },
-      { k: { en: "FORMAT", he: "פורמט" }, v: { en: "Mobile app — warm-up exercise", he: "אפליקציית מובייל — תרגיל חימום" } },
+      { k: { en: "FORMAT", he: "פורמט" }, v: { en: "Mobile app - warm-up exercise", he: "אפליקציית מובייל - תרגיל חימום" } },
       { k: { en: "TOOLS", he: "כלים" }, v: { en: "Figma", he: "Figma" } }
     ],
     hero: "img/cinema_hero.jpg",
@@ -168,17 +168,17 @@ const WORKS = [
     cardPos: "50% 95%",
     title: { en: "LE SHABBAT", he: "LE SHABBAT" },
     short: { en: "LE SHABBAT", he: "ל-שבת" },
-    subtitle: { en: "Responsive flower shop — mobile to desktop", he: "חנות פרחים רספונסיבית — ממובייל ועד דסקטופ" },
+    subtitle: { en: "Responsive flower shop - mobile to desktop", he: "חנות פרחים רספונסיבית - ממובייל ועד דסקטופ" },
     meta: [
       { k: { en: "TYPE", he: "סוג" }, v: { en: "Brand + website", he: "מיתוג + אתר" } },
       { k: { en: "ROLE", he: "תפקיד" }, v: { en: "Branding, UX/UI", he: "מיתוג, UX/UI" } },
-      { k: { en: "FORMAT", he: "פורמט" }, v: { en: "Responsive web, 360–1920", he: "אתר רספונסיבי, 360–1920" } },
+      { k: { en: "FORMAT", he: "פורמט" }, v: { en: "Responsive web, 360-1920", he: "אתר רספונסיבי, 360-1920" } },
       { k: { en: "TOOLS", he: "כלים" }, v: { en: "Figma", he: "Figma" } }
     ],
     hero: "img/shabbat_hero.jpg",
     overview: {
-      en: "A flower shop for the Shabbat table — name, logo and a responsive site, from 360px to 1920px.",
-      he: "חנות פרחים לשולחן השבת — שם, לוגו ואתר רספונסיבי, מ-360 ועד 1920 פיקסל."
+      en: "A flower shop for the Shabbat table - name, logo and a responsive site, from 360px to 1920px.",
+      he: "חנות פרחים לשולחן השבת - שם, לוגו ואתר רספונסיבי, מ-360 ועד 1920 פיקסל."
     },
     blocks: [
       { type: "image", src: "img/shabbat_desktop.jpg", width: "content" },
@@ -200,8 +200,8 @@ const WORKS = [
     ],
     heroPair: ["img/sticker_front.jpg", "img/sticker_angle.jpg"],
     overview: {
-      en: "A Figma file that turns any logo into print-ready branded stickers — no design skills needed.",
-      he: "קובץ פיגמה שהופך כל לוגו למדבקות ממותגות מוכנות להדפסה — בלי ידע בעיצוב."
+      en: "A Figma file that turns any logo into print-ready branded stickers - no design skills needed.",
+      he: "קובץ פיגמה שהופך כל לוגו למדבקות ממותגות מוכנות להדפסה - בלי ידע בעיצוב."
     },
     overviewLink: { url: "https://www.figma.com/community/file/1655371542657209922/branding-stickers-asset", text: { en: "VIEW ON FIGMA COMMUNITY ↗", he: "לקובץ ב-Figma Community ↗" } },
     blocks: [
@@ -217,15 +217,15 @@ const WORKS = [
     short: { en: "WINDOW VIEW", he: "הנוף מהחלון" },
     subtitle: { en: "An acrylic painting in five colors taken from Van Gogh", he: "ציור אקריליק בחמישה גוונים מתוך ואן גוך" },
     meta: [
-      { k: { en: "COURSE", he: "קורס" }, v: { en: "Illustration, 1st year, sem. B — Shenkar", he: "איור, שנה א׳, סמסטר ב׳ — שנקר" } },
+      { k: { en: "COURSE", he: "קורס" }, v: { en: "Illustration, 1st year, sem. B - Shenkar", he: "איור, שנה א׳, סמסטר ב׳ - שנקר" } },
       { k: { en: "MEDIUM", he: "טכניקה" }, v: { en: "Acrylic", he: "אקריליק" } },
       { k: { en: "PALETTE", he: "פלטה" }, v: { en: "5 colors from Van Gogh", he: "5 גוונים מתוך ואן גוך" } },
       { k: { en: "SUBJECT", he: "נושא" }, v: { en: "The view from my window", he: "הנוף מהחלון שלי" } }
     ],
     hero: "img/window_hero.jpg",
     overview: {
-      en: "A palette from Van Gogh's Wheat Field with Cypresses — then the view from my window in just five of its colors.",
-      he: "פלטה מתוך ״שדה חיטה עם ברושים״ של ואן גוך — ואז הנוף מהחלון שלי בחמישה צבעים בלבד."
+      en: "A palette from Van Gogh's Wheat Field with Cypresses - then the view from my window in just five of its colors.",
+      he: "פלטה מתוך ״שדה חיטה עם ברושים״ של ואן גוך - ואז הנוף מהחלון שלי בחמישה צבעים בלבד."
     },
     blocks: [
       { type: "text", label: null, text: { en: "Hand-mixed swatches; the five chosen are circled.", he: "דוגמיות שערבבתי ביד; החמש שנבחרו מוקפות." } },
@@ -237,19 +237,19 @@ const WORKS = [
     id: "sixzeros",
     cover: "img/cover_sixzeros.jpg",
     card: "img/cover_sixzeros.jpg",
-    title: { en: "SIX ZEROS — TYPE HIERARCHY", he: "שישה אפסים — היררכיה טיפוגרפית" },
+    title: { en: "SIX ZEROS - TYPE HIERARCHY", he: "שישה אפסים - היררכיה טיפוגרפית" },
     short: { en: "SIX ZEROS", he: "שישה אפסים" },
     subtitle: { en: "Typographic composition", he: "קומפוזיציה טיפוגרפית" },
     meta: [
-      { k: { en: "COURSE", he: "קורס" }, v: { en: "Typography, 1st year, sem. B — Shenkar", he: "טיפוגרפיה, שנה א׳, סמסטר ב׳ — שנקר" } },
+      { k: { en: "COURSE", he: "קורס" }, v: { en: "Typography, 1st year, sem. B - Shenkar", he: "טיפוגרפיה, שנה א׳, סמסטר ב׳ - שנקר" } },
       { k: { en: "TYPE", he: "סוג" }, v: { en: "Typographic hierarchy", he: "היררכיה טיפוגרפית" } },
       { k: { en: "FORMAT", he: "פורמט" }, v: { en: "A3 poster", he: "פוסטר A3" } },
       { k: { en: "SERIES", he: "סדרה" }, v: { en: "\"Six Zeros\", dir. Nir Bergman", he: "״שישה אפסים״, בבימוי ניר ברגמן" } }
     ],
     hero: "img/sixzeros_hero.jpg",
     overview: {
-      en: "One text, one hierarchy — built only with size, weight, direction and spacing.",
-      he: "טקסט אחד בהיררכיה טיפוגרפית — רק גודל, משקל, כיוון ומרווח."
+      en: "One text, one hierarchy - built only with size, weight, direction and spacing.",
+      he: "טקסט אחד בהיררכיה טיפוגרפית - רק גודל, משקל, כיוון ומרווח."
     },
     blocks: []
   },
@@ -257,12 +257,12 @@ const WORKS = [
     id: "salon",
     cover: "img/cover_salon.jpg",
     card: "img/cover_salon.jpg",
-    title: { en: "SALON TOOLS — BAUHAUS", he: "כלי ספרית — באוהאוס" },
+    title: { en: "SALON TOOLS - BAUHAUS", he: "כלי ספרית - באוהאוס" },
     short: { en: "SALON TOOLS", he: "ספרית באוהאוס" },
     subtitle: { en: "A series of objects in the spirit of an art movement", he: "סדרת אובייקטים בהשראת זרם אומנותי" },
     meta: [
-      { k: { en: "COURSE", he: "קורס" }, v: { en: "Graphic Design, 1st year, sem. B — Shenkar", he: "עיצוב גרפי, שנה א׳, סמסטר ב׳ — שנקר" } },
-      { k: { en: "TYPE", he: "סוג" }, v: { en: "Final project — object series", he: "הגשה סופית — סדרת אובייקטים" } },
+      { k: { en: "COURSE", he: "קורס" }, v: { en: "Graphic Design, 1st year, sem. B - Shenkar", he: "עיצוב גרפי, שנה א׳, סמסטר ב׳ - שנקר" } },
+      { k: { en: "TYPE", he: "סוג" }, v: { en: "Final project - object series", he: "הגשה סופית - סדרת אובייקטים" } },
       { k: { en: "MOVEMENT", he: "זרם" }, v: { en: "Bauhaus", he: "באוהאוס" } },
       { k: { en: "FORMAT", he: "פורמט" }, v: { en: "Poster, 9 objects", he: "פוסטר, 9 אובייקטים" } }
     ],
@@ -277,12 +277,12 @@ const WORKS = [
     id: "eyelash",
     cover: "img/cover_eyelash.jpg",
     card: "img/cover_eyelash.jpg",
-    title: { en: "EYELASH CURLER — 40 SIGNS", he: "מעגל ריסים — 40 סימנים" },
+    title: { en: "EYELASH CURLER - 40 SIGNS", he: "מעגל ריסים - 40 סימנים" },
     short: { en: "EYELASH CURLER", he: "מעגל ריסים" },
     subtitle: { en: "Researching an everyday object and turning it into a sign system", he: "חקירה של חפץ יומיומי והפיכתו למערכת סימנים" },
     meta: [
-      { k: { en: "COURSE", he: "קורס" }, v: { en: "Graphic Design, 1st year, sem. A — Shenkar", he: "עיצוב גרפי, שנה א׳, סמסטר א׳ — שנקר" } },
-      { k: { en: "TYPE", he: "סוג" }, v: { en: "Final project — object research", he: "הגשה סופית — חקירת חפץ" } },
+      { k: { en: "COURSE", he: "קורס" }, v: { en: "Graphic Design, 1st year, sem. A - Shenkar", he: "עיצוב גרפי, שנה א׳, סמסטר א׳ - שנקר" } },
+      { k: { en: "TYPE", he: "סוג" }, v: { en: "Final project - object research", he: "הגשה סופית - חקירת חפץ" } },
       { k: { en: "OBJECT", he: "חפץ" }, v: { en: "Eyelash curler", he: "מעגל ריסים" } },
       { k: { en: "OUTPUT", he: "תוצר" }, v: { en: "40 new signs", he: "40 סימנים חדשים" } }
     ],
@@ -297,11 +297,11 @@ const WORKS = [
     id: "poster3d",
     cover: "img/cover_poster3d.jpg",
     card: "img/cover_poster3d.jpg",
-    title: { en: "3D POSTER — MÜLLER-BROCKMANN", he: "פוסטר תלת-ממדי — מילר-ברוקמן" },
+    title: { en: "3D POSTER - MÜLLER-BROCKMANN", he: "פוסטר תלת-ממדי - מילר-ברוקמן" },
     short: { en: "3D POSTER", he: "פוסטר תלת-ממדי" },
     subtitle: { en: "A three-dimensional interpretation of a two-dimensional poster", he: "פרשנות תלת-ממדית לפוסטר דו-ממדי" },
     meta: [
-      { k: { en: "COURSE", he: "קורס" }, v: { en: "Graphic Design, 1st year — Shenkar", he: "עיצוב גרפי, שנה א׳ — שנקר" } },
+      { k: { en: "COURSE", he: "קורס" }, v: { en: "Graphic Design, 1st year - Shenkar", he: "עיצוב גרפי, שנה א׳ - שנקר" } },
       { k: { en: "TYPE", he: "סוג" }, v: { en: "3D interpretation", he: "פרשנות תלת-ממדית" } },
       { k: { en: "SOURCE", he: "מקור" }, v: { en: "Josef Müller-Brockmann, musica viva", he: "יוזף מילר-ברוקמן, musica viva" } },
       { k: { en: "FORMAT", he: "פורמט" }, v: { en: "Poster, 3D model, video", he: "פוסטר, מודל, וידאו" } }
