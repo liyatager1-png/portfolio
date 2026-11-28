@@ -112,6 +112,7 @@ const WORKS = [
     blocks: [
       { type: "loop", src: "video/body_kit.mp4", wide: true },
       { type: "pair", items: ["img/body_cover.jpg", "img/body_stack.jpg"], width: "content", ratio: "natural" },
+      { type: "pair", items: ["img/body_booklet1.jpg", "img/body_booklet2.jpg"], width: "content" },
       { type: "image", src: "img/body_open.jpg", width: "content" }
     ]
   },
