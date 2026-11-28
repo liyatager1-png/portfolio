@@ -109,6 +109,8 @@
     app.innerHTML = header(r)+view+`<div class="fs"><button class="x" aria-label="close">✕</button><video controls playsinline></video></div>`;
     const w = r.page==='work'&&WORKS.find(x=>x.id===r.id);
     document.title = (w? w.title[r.lang]+' - ':'')+SITE.name[r.lang];
+    const can=document.querySelector('link[rel=canonical]'); if(can) can.href='https://liyatager.com'+location.pathname;
+    const md=document.querySelector('meta[name=description]'); if(md&&w) md.content=w.subtitle[r.lang]+' - '+w.overview[r.lang];
     window.scrollTo(0, r.page==='home' && scrollMem[r.lang] ? scrollMem[r.lang] : 0);
     bind(); last=r;
     if(switching){ switching=false; document.body.classList.remove('switching'); document.body.classList.add('switched'); requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.remove('switched'))); }
