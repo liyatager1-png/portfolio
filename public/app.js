@@ -15,11 +15,11 @@
 
   // ---------- routing: #/en/ , #/he/work/echo , #/en/about ----------
   function parse(){
-    const p = location.hash.replace(/^#\/?/,'').split('/').filter(Boolean);
+    const p = location.pathname.split('/').filter(Boolean);
     let lang = p[0]==='he'||p[0]==='en' ? p.shift() : (localStorage.getItem('lang')||'en');
     return {lang, page:p[0]||'home', id:p[1]};
   }
-  const link = (lang,page,id) => '#/'+lang+(page==='home'?'/':'/'+page+(id?'/'+id:''));
+  const link = (lang,page,id) => '/'+lang+(page==='home'?'/':'/'+page+(id?'/'+id:''));
 
   function header(r){
     const other = r.lang==='en'?'he':'en';
@@ -28,8 +28,8 @@
       <div class="hdr-side"><a class="pill ${r.page==='about'?'hidden':''}" href="${link(r.lang,'about')}">${UI.about[r.lang]}</a></div>
       <a class="hdr-name" href="${link(r.lang,'home')}">${SITE.name[r.lang]}</a>
       <div class="hdr-side end"><div class="lang ${r.lang}" dir="ltr" data-to="${here}"><span class="knob"></span>
-        <a class="${r.lang==='en'?'on':''}" href="${r.lang==='en'?'#':here}">EN</a>
-        <a class="${r.lang==='he'?'on':''}" href="${r.lang==='he'?'#':here}">עב</a>
+        <a class="${r.lang==='en'?'on':''}" href="${here}">EN</a>
+        <a class="${r.lang==='he'?'on':''}" href="${here}">עב</a>
       </div></div>
     </div><div class="hdr-line"></div></header>`;
   }
@@ -137,11 +137,20 @@
       const toHe=lang.classList.contains('en');
       lang.classList.toggle('en',!toHe); lang.classList.toggle('he',toHe);
       document.body.classList.add('switching');
-      setTimeout(()=>{ switching=true; location.hash=lang.dataset.to; },320);
+      setTimeout(()=>{ switching=true; go(lang.dataset.to); },320);
     });
   }
 
-  window.addEventListener('hashchange',render);
-  if(!location.hash) history.replaceState(null,'',link(localStorage.getItem('lang')||'en','home'));
+  function go(url){ history.pushState(null,'',url); render(); }
+  window.addEventListener('popstate',render);
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a'); if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||a.target==='_blank') return;
+    const h=a.getAttribute('href')||''; if(!/^\/(en|he)(\/|$)/.test(h)) return;
+    if(a.closest('.lang')) return;
+    e.preventDefault(); go(h);
+  });
+  // old #/ links keep working
+  if(location.hash.startsWith('#/')) history.replaceState(null,'',location.hash.slice(1));
+  if(!/^\/(en|he)(\/|$)/.test(location.pathname)) history.replaceState(null,'',link(localStorage.getItem('lang')||'en','home'));
   render();
 })();
