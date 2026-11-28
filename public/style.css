@@ -84,6 +84,8 @@ main{padding-left:max(var(--pad),env(safe-area-inset-left));padding-right:max(va
 .blk.full{max-width:none}
 .blk .txt{font-size:18px;line-height:1.5}
 .blk .lab{font-size:12px;color:var(--muted);letter-spacing:.04em;margin-bottom:12px}
+.blk.full img,.blk.full video{width:100%}
+.blk.full + .blk.full{margin-top:24px}
 .blk.half img{width:calc(50% - 8px)}
 .blk.framed img{border:1px solid #ddd;border-radius:8px}
 .blk.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
