@@ -113,6 +113,13 @@
   }
 
   function bind(){
+    const strip=app.querySelector('.strip');
+    if(strip){
+      strip.querySelectorAll('.item').forEach(it=>{
+        it.addEventListener('mouseenter',()=>{ strip.querySelectorAll('.item.on').forEach(x=>x.classList.remove('on')); it.classList.add('on'); strip.classList.add('hov'); });
+        it.addEventListener('mouseleave',()=>{ it.classList.remove('on'); strip.classList.remove('hov'); });
+      });
+    }
     const fs=app.querySelector('.fs'), v=fs.querySelector('video');
     app.querySelectorAll('.film').forEach(f=>f.addEventListener('click',()=>{
       v.src=f.dataset.src; v.currentTime=0; fs.classList.add('on'); v.muted=false; v.play().catch(()=>{});
