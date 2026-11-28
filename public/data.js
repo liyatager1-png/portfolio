@@ -185,7 +185,6 @@ const WORKS = [
     },
     blocks: [
       { type: "image", src: "img/shabbat_laptop.jpg", width: "content" },
-      { type: "image", src: "img/shabbat_desktop.jpg", width: "content" },
       { type: "image", src: "img/shabbat_phones.jpg", width: "content" }
     ]
   },
