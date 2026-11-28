@@ -14,6 +14,7 @@
     { type: "link",  url: "...", text: {en,he} }
     { type: "videos", items: ["video/a.mp4", ...] }        (silent, looping)
     { type: "film",  src: "video/x.mp4", poster: "img/x.jpg", label:{en,he} } (sound, opens full screen)
+    { type: "loop",  src: "video/x.mp4" }   (silent looping video, portrait size)
     { type: "swatches", colors: ["#hex", ...] }
 */
 
@@ -109,6 +110,7 @@ const WORKS = [
       he: "ערכת קלפים ליצירת ריקוד, עבור הסטודיו למחול ״קרן אור״. ארבע חפיסות בצבעים וחוברת עבודה."
     },
     blocks: [
+      { type: "loop", src: "video/body_kit.mp4", poster: "img/body_open.jpg" },
       { type: "pair", items: ["img/body_cover.jpg", "img/body_stack.jpg"], width: "content", ratio: "natural" },
       { type: "image", src: "img/body_open.jpg", width: "content" }
     ]

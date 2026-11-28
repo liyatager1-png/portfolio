@@ -89,6 +89,7 @@ main{padding-left:max(var(--pad),env(safe-area-inset-left));padding-right:max(va
 .blk.pair img{width:100%;height:100%;object-fit:cover}
 .blk.pair.natural{align-items:end}
 .blk.pair.natural img{height:auto}
+.blk.loop video{width:450px;max-width:100%;aspect-ratio:9/16;object-fit:cover}
 .swatches{display:flex;gap:14px}
 .swatches i{width:64px;height:108px;border-radius:32px;display:block}
 .film{position:relative;width:450px;max-width:100%;aspect-ratio:9/16;overflow:hidden;cursor:pointer}

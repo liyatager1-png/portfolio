@@ -53,6 +53,7 @@
     if(b.type==='text') return `<div class="${cls}">${b.label?`<div class="lab">${esc(b.label[L])}</div>`:''}<p class="txt">${esc(b.text[L])}</p></div>`;
     if(b.type==='link') return `<div class="${cls}"><a class="u-link" href="${b.url}" target="_blank" rel="noopener">${esc(b.text[L])}</a></div>`;
     if(b.type==='swatches') return `<div class="${cls} tight"><div class="swatches">${b.colors.map(c=>`<i style="background:${c}"></i>`).join('')}</div></div>`;
+    if(b.type==='loop') return `<div class="${cls} loop"><video src="${b.src}" autoplay muted loop playsinline preload="metadata"></video></div>`;
     if(b.type==='film') return `<div class="${cls}"><div class="film" data-src="${b.src}"><img src="${b.poster}" alt=""><span class="play"></span><span class="fl">${esc(b.label[L])}</span></div></div>`;
     return '';
   }
