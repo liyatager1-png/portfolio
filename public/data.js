@@ -47,7 +47,7 @@ const WORKS = [
     cover: "img/cover_echo.jpg",
     card: "img/cover_echo.jpg",
     title: { en: "ECHO", he: "ECHO" },
-    short: { en: "ECHO", he: "Echo" },
+    short: { en: "ECHO", he: "אקו" },
     subtitle: { en: "A tracking app for a cut or bulk phase — iOS", he: "אפליקציית מעקב לתקופת חיטוב או מסה — iOS" },
     meta: [
       { k: { en: "TYPE", he: "סוג" }, v: { en: "Personal project, iOS app", he: "פרויקט אישי, אפליקציית iOS" } },
@@ -74,7 +74,7 @@ const WORKS = [
     cover: "img/cover_barre.jpg",
     card: "img/cover_barre.jpg",
     title: { en: "BARRE DANCE RETREAT", he: "Barre Dance — ריטריט ערב" },
-    short: { en: "BARRE DANCE", he: "Barre Dance" },
+    short: { en: "BARRE DANCE", he: "בר דאנס" },
     subtitle: { en: "Landing page (desktop) + mobile site", he: "דף נחיתה (דסקטופ) + אתר מובייל" },
     meta: [
       { k: { en: "COURSE", he: "קורס" }, v: { en: "Interactive 2, 2nd year — Shenkar", he: "אינטראקטיב 2, שנה ב׳ — שנקר" } },
@@ -167,7 +167,7 @@ const WORKS = [
     card: "img/cover_shabbat.jpg",
     cardPos: "50% 95%",
     title: { en: "LE SHABBAT", he: "LE SHABBAT" },
-    short: { en: "LE SHABBAT", he: "Le Shabbat" },
+    short: { en: "LE SHABBAT", he: "ל-שבת" },
     subtitle: { en: "Responsive flower shop — mobile to desktop", he: "חנות פרחים רספונסיבית — ממובייל ועד דסקטופ" },
     meta: [
       { k: { en: "TYPE", he: "סוג" }, v: { en: "Brand + website", he: "מיתוג + אתר" } },
@@ -190,7 +190,7 @@ const WORKS = [
     cover: "img/cover_sticker.jpg",
     card: "img/sticker_angle.jpg",
     title: { en: "BRANDING STICKER MAKER", he: "Branding Sticker Maker" },
-    short: { en: "STICKER MAKER", he: "Sticker Maker" },
+    short: { en: "STICKER MAKER", he: "אסט סטיקרים" },
     subtitle: { en: "A Figma Community asset", he: "אסט לקהילה של Figma" },
     meta: [
       { k: { en: "TYPE", he: "סוג" }, v: { en: "Figma Community asset", he: "אסט ל-Figma Community" } },
@@ -258,7 +258,7 @@ const WORKS = [
     cover: "img/cover_salon.jpg",
     card: "img/cover_salon.jpg",
     title: { en: "SALON TOOLS — BAUHAUS", he: "כלי ספרית — באוהאוס" },
-    short: { en: "SALON TOOLS", he: "כלי ספרית" },
+    short: { en: "SALON TOOLS", he: "ספרית באוהאוס" },
     subtitle: { en: "A series of objects in the spirit of an art movement", he: "סדרת אובייקטים בהשראת זרם אומנותי" },
     meta: [
       { k: { en: "COURSE", he: "קורס" }, v: { en: "Graphic Design, 1st year, sem. B — Shenkar", he: "עיצוב גרפי, שנה א׳, סמסטר ב׳ — שנקר" } },
