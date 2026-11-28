@@ -36,8 +36,8 @@ body.switched .hdr-name{opacity:0;transition:none}
 main{padding-left:max(var(--pad),env(safe-area-inset-left));padding-right:max(var(--pad),env(safe-area-inset-right));max-width:calc(var(--maxw) + 2*var(--pad));margin:0 auto}
 
 /* ---------- home: desktop strip ---------- */
-.strip-wrap{height:calc(100vh - 120px);min-height:520px;display:flex;align-items:center;overflow:hidden;margin:0 calc(-1 * var(--pad))}
-.strip{--gap:12px;--w:calc((min(100vw,1512px) - 2 * var(--pad) - 11 * var(--gap)) / 12);display:flex;align-items:flex-end;gap:var(--gap);padding:0 var(--pad);height:calc(var(--w) * 2.1 * 4 / 3 + 24px)}
+.strip-wrap{height:calc(100vh - 120px);min-height:520px;display:flex;align-items:center;overflow:hidden}
+.strip{--gap:12px;--w:calc((min(100vw,1512px) - 2 * var(--pad) - 11 * var(--gap)) / 13.1);width:100%;display:flex;align-items:flex-end;gap:var(--gap);height:calc(var(--w) * 2.1 * 4 / 3 + 24px)}
 .item{flex:0 0 auto;width:var(--w);display:flex;flex-direction:column;transition:width .55s cubic-bezier(.4,0,.2,1)}
 .item .t{font-size:11px;letter-spacing:.04em;height:18px;line-height:18px;opacity:0;transition:opacity .3s;white-space:nowrap}
 .item .c{width:100%;aspect-ratio:3/4;overflow:hidden;background:#eee}
