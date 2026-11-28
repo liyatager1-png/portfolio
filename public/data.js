@@ -166,9 +166,9 @@ const WORKS = [
   },
   {
     id: "shabbat",
-    cover: "img/cover_shabbat.jpg",
-    card: "img/cover_shabbat.jpg",
-    cardPos: "50% 95%",
+    cover: "img/cover_shabbat2.jpg",
+    card: "img/shabbat_laptop.jpg",
+    cardPos: "50% 55%",
     title: { en: "LE SHABBAT", he: "LE SHABBAT" },
     short: { en: "LE SHABBAT", he: "ל-שבת" },
     subtitle: { en: "Responsive flower shop - mobile to desktop", he: "חנות פרחים רספונסיבית - ממובייל ועד דסקטופ" },
@@ -184,6 +184,7 @@ const WORKS = [
       he: "חנות פרחים לשולחן השבת - שם, לוגו ואתר רספונסיבי, מ-360 ועד 1920 פיקסל."
     },
     blocks: [
+      { type: "image", src: "img/shabbat_laptop.jpg", width: "content" },
       { type: "image", src: "img/shabbat_desktop.jpg", width: "content" },
       { type: "image", src: "img/shabbat_phones.jpg", width: "content" }
     ]
