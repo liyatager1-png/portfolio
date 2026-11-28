@@ -40,7 +40,7 @@ main{padding-left:max(var(--pad),env(safe-area-inset-left));padding-right:max(va
    other 11 shrink by exactly the same total, so the row always spans edge to edge.
    (hovered - rest) = 11 x (rest - shrunk)  ->  the hovered cover always stays under the cursor. */
 .strip-wrap{height:calc(100vh - 120px);min-height:520px;display:flex;align-items:center;overflow:hidden}
-.strip{--gap:12px;--w:calc((min(100vw,1512px) - 2 * var(--pad) - 11 * var(--gap)) / 12);--big:calc(var(--w) * 2.1);--small:calc(var(--w) * .9);
+.strip{--gap:12px;--w:calc((min(100vw,1512px) - 2 * var(--pad) - 11 * var(--gap)) / 12);--big:calc(var(--w) * 2.65);--small:calc(var(--w) * .85);
   width:100%;display:flex;align-items:flex-end;justify-content:space-between;gap:var(--gap);height:calc(var(--big) * 4 / 3 + 24px)}
 .item{flex:0 0 auto;width:var(--w);display:flex;flex-direction:column;transition:width .55s cubic-bezier(.4,0,.2,1)}
 .item .t{font-size:11px;letter-spacing:.04em;height:18px;line-height:18px;opacity:0;transition:opacity .3s;white-space:nowrap}
