@@ -29,7 +29,7 @@ const SITE = {
     portrait: "img/portrait.jpg",
     words: { en: ["UX/UI", "DESIGNER"], he: ["מעצבת", "UX/UI"] },
     text: {
-      en: "3rd-year visual communication student at Shenkar. Open to junior / internship roles.",
+      en: "UX/UI designer, 3rd-year visual communication student at Shenkar. Open to junior / internship roles.",
       he: "מעצבת UX/UI, סטודנטית שנה ג׳ לתקשורת חזותית בשנקר. פתוחה למשרות ג׳וניור / התמחות."
     },
     education: {
