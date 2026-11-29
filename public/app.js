@@ -39,7 +39,7 @@
     const strip = WORKS.map(w=>`<a class="item" href="${link(L,'work',w.id)}"><span class="t">${esc(w.short[L])}</span><div class="c"><img src="${w.cover}" alt="${esc(w.short[L])}" loading="lazy"></div></a>`).join('');
     const cards = WORKS.map((w,i)=>`<a class="card ${w.cardFit==='contain'?'contain':''}" href="${link(L,'work',w.id)}"><img src="${w.card}" alt="" loading="${i<2?'eager':'lazy'}" style="${w.cardPos?'object-position:'+w.cardPos:''}"><span>${esc(w.short[L])}</span></a>`).join('');
     return `<main>
-      <div class="strip-wrap"><div class="strip">${strip}</div></div>
+      <div class="strip-wrap"><div class="strip" style="--n:${WORKS.length}">${strip}</div></div>
       <div class="home-mobile"><div class="cards">${cards}</div><a class="about-big" href="${link(L,'about')}">${UI.about[L]}</a></div>
     </main>`;
   }

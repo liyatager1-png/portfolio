@@ -72,6 +72,29 @@ const WORKS = [
     ]
   },
   {
+    id: "keren",
+    cover: "img/cover_keren.jpg",
+    card: "img/keren_hero.jpg",
+    title: { en: "KEREN OR STUDIO - WEBSITE", he: "סטודיו קרן אור - אתר" },
+    short: { en: "KEREN OR WEBSITE", he: "קרן אור אתר" },
+    subtitle: { en: "A live website for a dance studio - desktop and mobile", he: "אתר פעיל לסטודיו למחול - מחשב ומובייל" },
+    meta: [
+      { k: { en: "CLIENT", he: "לקוחה" }, v: { en: "Keren Or dance studio, Hod HaSharon", he: "סטודיו קרן אור, הוד השרון" } },
+      { k: { en: "ROLE", he: "תפקיד" }, v: { en: "UX/UI, design, build", he: "UX/UI, עיצוב, בנייה" } },
+      { k: { en: "FORMAT", he: "פורמט" }, v: { en: "Responsive website", he: "אתר רספונסיבי" } },
+      { k: { en: "STATUS", he: "סטטוס" }, v: { en: "Live", he: "באוויר" } }
+    ],
+    hero: "img/keren_hero.jpg",
+    overview: {
+      en: "A new website for a dance studio in its 22nd year: all the tracks, a schedule by hall and track, a registration form and a page for the Speak Through Body kit - built for parents on their phones.",
+      he: "אתר חדש לסטודיו למחול בשנת הפעילות ה-22: כל המסלולים, מערכת שעות לפי אולם ומסלול, טופס הרשמה ועמוד לערכת שפת הגוף - בנוי להורים שגולשים מהטלפון."
+    },
+    overviewLink: { url: "https://kerenorstudio.co.il", text: { en: "VISIT THE WEBSITE ↗", he: "לאתר ↗" } },
+    blocks: [
+      { type: "image", src: "img/keren_phones.jpg", width: "full" }
+    ]
+  },
+  {
     id: "barre",
     cover: "img/cover_barre.jpg",
     card: "img/cover_barre.jpg",
