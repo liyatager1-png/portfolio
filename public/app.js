@@ -91,7 +91,7 @@
       </div>
       <div class="ab-cols">
         <div><h4>${UI.education[L]}</h4><p>${esc(A.education[L])}</p></div>
-        <div><h4>${UI.skills[L]}</h4><p>${esc(A.skills[L])}</p></div>
+        <div><h4>${UI.skills[L]}</h4><div class="chips">${A.skills[L].split('\n').map(line=>`<div>${line.split(' · ').map(x=>`<span>${esc(x)}</span>`).join('')}</div>`).join('')}</div></div>
         <div><h4>${UI.contact[L]}</h4><div class="contact">${c.map(([k,u])=>`<a href="${u}" target="_blank" rel="noopener" aria-label="${k}">${ICONS[k]}</a>`).join('')}</div></div>
       </div>
     </main>`;
