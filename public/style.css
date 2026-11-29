@@ -173,6 +173,5 @@ html[dir=rtl] .ov-text,html[dir=rtl] .blk .txt,html[dir=rtl] .ab-text{font-weigh
 html[dir=rtl] .p-sub,html[dir=rtl] .meta dd,html[dir=rtl] .ab-cols p{font-weight:400;line-height:1.6}
 html[dir=rtl] .pill{font-weight:400}
 
-.ab-cols .chips{display:flex;flex-direction:column;gap:6px;font-size:13px}
-.ab-cols .chips div{display:flex;flex-wrap:wrap;gap:4px 16px}
-.ab-cols .chips span{white-space:nowrap}
+.ab-cols p.chips{white-space:normal}
+.ab-cols .chips span{white-space:nowrap;word-spacing:normal}
