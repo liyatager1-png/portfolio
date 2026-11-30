@@ -52,6 +52,16 @@
     if(b.type==='pair') return `<div class="${cls} pair ${b.ratio==='natural'?'natural':''}">${b.items.map(s=>`<img src="${s}" alt="" loading="lazy">`).join('')}</div>`;
     if(b.type==='text') return `<div class="${cls}">${b.label?`<div class="lab">${esc(b.label[L])}</div>`:''}<p class="txt">${esc(b.text[L])}</p></div>`;
     if(b.type==='row') return `<div class="${cls} row-imgs">${b.items.map(([src,r])=>`<img src="${src}" alt="" loading="lazy" style="flex:${r} 1 0;aspect-ratio:${r}">`).join('')}</div>`;
+    if(b.type==='book') return `<div class="blk full book" data-i="0">
+      <div class="lab">${esc(b.label[L])}</div>
+      <div class="book-stage">
+        <button class="bk-prev" aria-label="previous">${L==='he'?'→':'←'}</button>
+        <div class="bk-page">${b.pages.map((src,i)=>`<img src="${src}" alt="" loading="${i<2?'eager':'lazy'}" class="${i===0?'on':''}">`).join('')}</div>
+        <button class="bk-next" aria-label="next">${L==='he'?'←':'→'}</button>
+      </div>
+      <div class="bk-count"><span>1</span> / ${b.pages.length}</div>
+      <div class="bk-thumbs">${b.pages.map((src,i)=>`<button class="${i===0?'on':''}" data-i="${i}"><img src="${src}" alt="" loading="lazy"></button>`).join('')}</div>
+    </div>`;
     if(b.type==='link') return `<div class="${cls}"><a class="u-link" href="${b.url}" target="_blank" rel="noopener">${esc(b.text[L])}</a></div>`;
     if(b.type==='swatches') return `<div class="${cls} tight"><div class="swatches">${b.colors.map(c=>`<i style="background:${c}"></i>`).join('')}</div></div>`;
     if(b.type==='loop') return `<div class="${cls} loop ${b.wide?'wide':''}"><video src="${b.src}" autoplay muted loop playsinline preload="metadata"></video></div>`;
@@ -124,6 +134,18 @@
         it.addEventListener('mouseleave',()=>{ it.classList.remove('on'); strip.classList.remove('hov'); });
       });
     }
+    app.querySelectorAll('.book').forEach(bk=>{
+      const imgs=[...bk.querySelectorAll('.bk-page img')], th=[...bk.querySelectorAll('.bk-thumbs button')], n=imgs.length, cnt=bk.querySelector('.bk-count span');
+      let i=0;
+      const show=k=>{ i=(k+n)%n; imgs.forEach((im,j)=>im.classList.toggle('on',j===i)); th.forEach((t,j)=>t.classList.toggle('on',j===i)); cnt.textContent=i+1; const t=th[i]; t.parentNode.scrollTo({left:t.offsetLeft-t.parentNode.clientWidth/2+t.clientWidth/2,behavior:'smooth'}); };
+      bk.querySelector('.bk-prev').onclick=()=>show(i-1);
+      bk.querySelector('.bk-next').onclick=()=>show(i+1);
+      bk.querySelector('.bk-page').onclick=()=>show(i+1);
+      th.forEach((t,j)=>t.onclick=()=>show(j));
+      let x0=null; const pg=bk.querySelector('.bk-page');
+      pg.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+      pg.addEventListener('touchend',e=>{ if(x0===null) return; const dx=e.changedTouches[0].clientX-x0; x0=null; if(Math.abs(dx)<40) return; const rtl=document.documentElement.dir==='rtl'; show(i+((dx<0)!==rtl?1:-1)); });
+    });
     const fs=app.querySelector('.fs'), v=fs.querySelector('video');
     app.querySelectorAll('.film').forEach(f=>f.addEventListener('click',()=>{
       v.src=f.dataset.src; v.currentTime=0; fs.classList.add('on'); v.muted=false; v.play().catch(()=>{});

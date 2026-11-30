@@ -175,3 +175,26 @@ html[dir=rtl] .pill{font-weight:400}
 
 .ab-cols p.chips{white-space:normal}
 .ab-cols .chips span{white-space:nowrap;word-spacing:normal}
+
+/* flipbook */
+.book{background:#EFEDE9;padding:28px 24px 22px;border-radius:4px}
+.book .lab{text-align:center;margin-bottom:18px}
+.book-stage{display:flex;align-items:center;justify-content:center;gap:28px}
+.bk-page{position:relative;height:min(68vh,620px);aspect-ratio:3/4;cursor:pointer;box-shadow:0 18px 40px rgba(0,0,0,.12),0 2px 6px rgba(0,0,0,.06);background:#fff}
+.bk-page img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s ease}
+.bk-page img.on{opacity:1}
+.bk-prev,.bk-next{width:44px;height:44px;border-radius:50%;border:1px solid var(--ink);font-size:16px;flex:none}
+.bk-prev:hover,.bk-next:hover{background:var(--ink);color:var(--bg)}
+.bk-count{text-align:center;font-size:12px;letter-spacing:.06em;color:var(--muted);margin-top:14px}
+.bk-thumbs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-top:14px;padding:4px 2px;justify-content:safe center}
+.bk-thumbs::-webkit-scrollbar{display:none}
+.bk-thumbs button{flex:none;width:44px;aspect-ratio:3/4;padding:0;opacity:.45;transition:opacity .2s;outline:1px solid transparent}
+.bk-thumbs button.on{opacity:1;outline-color:var(--ink)}
+.bk-thumbs img{width:100%;height:100%;object-fit:cover}
+@media (max-width:820px){
+  .book{padding:20px 12px 16px}
+  .book-stage{gap:10px}
+  .bk-page{height:auto;width:calc(100% - 92px)}
+  .bk-prev,.bk-next{width:36px;height:36px;font-size:14px}
+  .bk-thumbs button{width:36px}
+}

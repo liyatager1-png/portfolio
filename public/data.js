@@ -16,6 +16,7 @@
     { type: "film",  src: "video/x.mp4", poster: "img/x.jpg", label:{en,he} } (sound, opens full screen)
     { type: "loop",  src: "video/x.mp4" }   (silent looping video, portrait size)
     { type: "swatches", colors: ["#hex", ...] }
+    { type: "book", pages: ["img/a.jpg", ...], label: {en,he} }  (page-by-page flipbook)
     { type: "row", items: [["img/a.jpg", ratio], ...] }  (side by side, same height on desktop; a column on phones)
 */
 
@@ -345,6 +346,7 @@ const WORKS = [
     },
     overviewLink: { url: "https://youtu.be/MHhSXckNgbc", text: { en: "WATCH THE VIDEO ↗", he: "לצפייה בסרטון ↗" } },
     blocks: [
+      { type: "book", pages: ["img/aba/p01.jpg", "img/aba/p02.jpg", "img/aba/p03.jpg", "img/aba/p04.jpg", "img/aba/p05.jpg", "img/aba/p06.jpg", "img/aba/p07.jpg", "img/aba/p08.jpg", "img/aba/p09.jpg", "img/aba/p10.jpg", "img/aba/p11.jpg"], label: { en: "FLIP THROUGH THE BOOK", he: "דפדפו בספרון" } },
       { type: "loop", src: "video/aba.mp4", wide: true, width: "content" }
     ]
   },
