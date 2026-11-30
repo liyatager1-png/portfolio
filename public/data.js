@@ -326,6 +326,29 @@ const WORKS = [
     blocks: []
   },
   {
+    id: "dad",
+    cover: "img/cover_aba.jpg",
+    card: "img/aba_hero.jpg",
+    title: { en: "DAD AND ME", he: "אבא ואני" },
+    short: { en: "DAD AND ME", he: "אבא ואני" },
+    subtitle: { en: "On our shared drives every morning, we get to spend time together", he: "בנסיעות המשותפות כל בוקר, אנו זוכים להעביר זמן ביחד" },
+    meta: [
+      { k: { en: "CONTEXT", he: "הקשר" }, v: { en: "Shenkar admission portfolio", he: "תיק עבודות לקבלה לשנקר" } },
+      { k: { en: "FORMAT", he: "פורמט" }, v: { en: "A5 booklet", he: "ספרון A5" } },
+      { k: { en: "TECHNIQUE", he: "טכניקה" }, v: { en: "Printed and bound by hand", he: "הדפסה ותפירה כספרון" } },
+      { k: { en: "TOOLS", he: "כלים" }, v: { en: "PowerPoint", he: "PowerPoint" } }
+    ],
+    hero: "img/aba_hero.jpg",
+    overview: {
+      en: "A small book about the drives with my dad every morning - each page a simple composition of shapes and one short line.",
+      he: "ספרון קטן על הנסיעות עם אבא שלי בכל בוקר - בכל עמוד קומפוזיציה פשוטה של צורות ושורה אחת קצרה."
+    },
+    overviewLink: { url: "https://youtu.be/MHhSXckNgbc", text: { en: "WATCH THE VIDEO ↗", he: "לצפייה בסרטון ↗" } },
+    blocks: [
+      { type: "loop", src: "video/aba.mp4", wide: true, width: "content" }
+    ]
+  },
+  {
     id: "poster3d",
     cover: "img/cover_poster3d.jpg",
     card: "img/cover_poster3d.jpg",
