@@ -63,7 +63,7 @@ main{padding-left:max(var(--pad),env(safe-area-inset-left));padding-right:max(va
 .card.contain img{object-fit:contain}
 .card::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(to top,rgba(0,0,0,.45),rgba(0,0,0,0))}
 .card span{position:absolute;bottom:12px;inset-inline-start:14px;color:#fff;font-size:13px;letter-spacing:.04em;z-index:2}
-.about-big{display:block;text-align:center;font-size:30px;letter-spacing:.06em;padding:40px 0 74px}
+.about-big{display:block;text-align:center;font-size:30px;letter-spacing:.06em;padding:36px 0 calc(22px + env(safe-area-inset-bottom))}
 
 /* ---------- project page ---------- */
 .proj{padding-top:72px;padding-bottom:80px}
