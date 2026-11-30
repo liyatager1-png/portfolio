@@ -329,7 +329,7 @@ const WORKS = [
   {
     id: "dad",
     cover: "img/cover_aba.jpg",
-    card: "img/aba_hero.jpg",
+    card: "img/aba_cover_hero.jpg",
     title: { en: "DAD AND ME", he: "אבא ואני" },
     short: { en: "DAD AND ME", he: "אבא ואני" },
     subtitle: { en: "On our shared drives every morning, we get to spend time together", he: "בנסיעות המשותפות כל בוקר, אנו זוכים להעביר זמן ביחד" },
@@ -339,7 +339,7 @@ const WORKS = [
       { k: { en: "TECHNIQUE", he: "טכניקה" }, v: { en: "Printed and bound by hand", he: "הדפסה ותפירה כספרון" } },
       { k: { en: "TOOLS", he: "כלים" }, v: { en: "PowerPoint", he: "PowerPoint" } }
     ],
-    hero: "img/aba_hero.jpg",
+    hero: "img/aba_cover_hero.jpg",
     overview: {
       en: "A small book about the drives with my dad every morning - each page a simple composition of shapes and one short line.",
       he: "ספרון קטן על הנסיעות עם אבא שלי בכל בוקר - בכל עמוד קומפוזיציה פשוטה של צורות ושורה אחת קצרה."
