@@ -16,6 +16,7 @@
     { type: "film",  src: "video/x.mp4", poster: "img/x.jpg", label:{en,he} } (sound, opens full screen)
     { type: "loop",  src: "video/x.mp4" }   (silent looping video, portrait size)
     { type: "swatches", colors: ["#hex", ...] }
+    { type: "deck", decks: [{ color, name:{en,he}, desc:{en,he}, cards:["001", ...] }] }  (img/deck/c###f.jpg / c###b.jpg, flip cards)
     { type: "book", pages: ["img/a.jpg", ...], label: {en,he} }  (page-by-page flipbook)
     { type: "row", items: [["img/a.jpg", ratio], ...] }  (side by side, same height on desktop; a column on phones)
 */
@@ -138,6 +139,13 @@ const WORKS = [
     },
     blocks: [
       { type: "loop", src: "video/body_box.mp4", wide: true, width: "content" },
+      { type: "deck", hint: { en: "TAP A CARD TO FLIP IT", he: "לחצו על קלף כדי להפוך אותו" }, decks: [
+        { color: "#DAC7C1", name: { en: "Movement - the body as a tool", he: "תנועה - הגוף ככלי" }, desc: { en: "The basic layer: everyday actions like walking, pushing, opening.", he: "שכבת התנועה הבסיסית: פעולות יומיומיות כמו הליכה, דחיפה ופתיחה." }, cards: ["001", "007", "021"] },
+        { color: "#DEF3E4", name: { en: "Meaning - intention and quality", he: "משמעות - כוונה ואיכות" }, desc: { en: "The \u201chow\u201d of movement: softness, weight, flow, resistance.", he: "ה״איך״ של התנועה: רכות, כובד, זרימה, התנגדות." }, cards: ["039", "041", "047"] },
+        { color: "#ECD7A2", name: { en: "Structure - tools and space", he: "מבנה - כלים ומרחב" }, desc: { en: "Directions, levels, sequences and shape - where movement becomes dance.", he: "כיוונים, גבהים, רצפים וצורה - כאן תנועה הופכת לריקוד." }, cards: ["079", "085", "093"] },
+        { color: "#C7B390", name: { en: "Inspiration - image and expression", he: "השראה - דימוי וביטוי" }, desc: { en: "The imagination deck: a branch in the wind, raindrops, fire, waves.", he: "ערימת הדמיון: ענף ברוח, טיפות גשם, אש, גלים." }, cards: ["061", "065", "073"] },
+        { color: "#CFCCAB", name: { en: "Personal moment - inner connection", he: "רגע אישי - חיבור פנימי" }, desc: { en: "A special fifth deck for an emotional, personal connection.", he: "חפיסה חמישית מיוחדת לחיבור רגשי ואישי." }, cards: ["099", "113"] }
+      ] },
       { type: "row", items: [["img/body_stack.jpg", 0.75], ["img/body_booklet1.jpg", 1.333], ["img/body_booklet2.jpg", 1.333]], width: "full" }
     ]
   },
