@@ -264,27 +264,6 @@ const WORKS = [
     ]
   },
   {
-    id: "sixzeros",
-    cover: "img/cover_sixzeros.jpg",
-    card: "img/cover_sixzeros.jpg",
-    title: { en: "SIX ZEROS - TYPE HIERARCHY", he: "שישה אפסים - היררכיה טיפוגרפית" },
-    short: { en: "SIX ZEROS", he: "שישה אפסים" },
-    subtitle: { en: "Typographic composition", he: "קומפוזיציה טיפוגרפית" },
-    meta: [
-      { k: { en: "COURSE", he: "קורס" }, v: { en: "Typography, 1st year, sem. B - Shenkar", he: "טיפוגרפיה, שנה א׳, סמסטר ב׳ - שנקר" } },
-      { k: { en: "TYPE", he: "סוג" }, v: { en: "Typographic hierarchy", he: "היררכיה טיפוגרפית" } },
-      { k: { en: "FORMAT", he: "פורמט" }, v: { en: "A3 poster", he: "פוסטר A3" } },
-      { k: { en: "SERIES", he: "סדרה" }, v: { en: "\"Six Zeros\", dir. Nir Bergman", he: "״שישה אפסים״, בבימוי ניר ברגמן" } },
-      { k: { en: "TOOLS", he: "כלים" }, v: { en: "Illustrator", he: "Illustrator" } }
-    ],
-    hero: "img/sixzeros_hero.jpg",
-    overview: {
-      en: "One text, one hierarchy - built only with size, weight, direction and spacing.",
-      he: "טקסט אחד בהיררכיה טיפוגרפית - רק גודל, משקל, כיוון ומרווח."
-    },
-    blocks: []
-  },
-  {
     id: "dad",
     cover: "img/cover_aba4.jpg",
     card: "img/card_aba4.jpg",
@@ -306,6 +285,27 @@ const WORKS = [
     blocks: [
       { type: "book", pages: ["img/aba/p01.jpg", "img/aba/p02.jpg", "img/aba/p03.jpg", "img/aba/p04.jpg", "img/aba/p05.jpg", "img/aba/p06.jpg", "img/aba/p07.jpg", "img/aba/p08.jpg", "img/aba/p09.jpg", "img/aba/p10.jpg", "img/aba/p11.jpg"], label: { en: "FLIP THROUGH THE BOOK", he: "דפדפו בספרון" } }
     ]
+  },
+  {
+    id: "sixzeros",
+    cover: "img/cover_sixzeros.jpg",
+    card: "img/cover_sixzeros.jpg",
+    title: { en: "SIX ZEROS - TYPE HIERARCHY", he: "שישה אפסים - היררכיה טיפוגרפית" },
+    short: { en: "SIX ZEROS", he: "שישה אפסים" },
+    subtitle: { en: "Typographic composition", he: "קומפוזיציה טיפוגרפית" },
+    meta: [
+      { k: { en: "COURSE", he: "קורס" }, v: { en: "Typography, 1st year, sem. B - Shenkar", he: "טיפוגרפיה, שנה א׳, סמסטר ב׳ - שנקר" } },
+      { k: { en: "TYPE", he: "סוג" }, v: { en: "Typographic hierarchy", he: "היררכיה טיפוגרפית" } },
+      { k: { en: "FORMAT", he: "פורמט" }, v: { en: "A3 poster", he: "פוסטר A3" } },
+      { k: { en: "SERIES", he: "סדרה" }, v: { en: "\"Six Zeros\", dir. Nir Bergman", he: "״שישה אפסים״, בבימוי ניר ברגמן" } },
+      { k: { en: "TOOLS", he: "כלים" }, v: { en: "Illustrator", he: "Illustrator" } }
+    ],
+    hero: "img/sixzeros_hero.jpg",
+    overview: {
+      en: "One text, one hierarchy - built only with size, weight, direction and spacing.",
+      he: "טקסט אחד בהיררכיה טיפוגרפית - רק גודל, משקל, כיוון ומרווח."
+    },
+    blocks: []
   },
   {
     id: "salon",
