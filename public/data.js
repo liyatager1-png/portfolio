@@ -329,7 +329,7 @@ const WORKS = [
   {
     id: "dad",
     cover: "img/cover_aba.jpg",
-    card: "img/aba_cover_hero.jpg",
+    card: "img/cover_aba.jpg",
     title: { en: "DAD AND ME", he: "אבא ואני" },
     short: { en: "DAD AND ME", he: "אבא ואני" },
     subtitle: { en: "On our shared drives every morning, we get to spend time together", he: "בנסיעות המשותפות כל בוקר, אנו זוכים להעביר זמן ביחד" },
@@ -339,15 +339,14 @@ const WORKS = [
       { k: { en: "TECHNIQUE", he: "טכניקה" }, v: { en: "Printed and bound by hand", he: "הדפסה ותפירה כספרון" } },
       { k: { en: "TOOLS", he: "כלים" }, v: { en: "PowerPoint", he: "PowerPoint" } }
     ],
-    hero: "img/aba_cover_hero.jpg",
+    heroVideos: ["video/aba.mp4"],
     overview: {
       en: "A small book about the drives with my dad every morning - each page a simple composition of shapes and one short line.",
       he: "ספרון קטן על הנסיעות עם אבא שלי בכל בוקר - בכל עמוד קומפוזיציה פשוטה של צורות ושורה אחת קצרה."
     },
     overviewLink: { url: "https://youtu.be/MHhSXckNgbc", text: { en: "WATCH THE VIDEO ↗", he: "לצפייה בסרטון ↗" } },
     blocks: [
-      { type: "book", pages: ["img/aba/p01.jpg", "img/aba/p02.jpg", "img/aba/p03.jpg", "img/aba/p04.jpg", "img/aba/p05.jpg", "img/aba/p06.jpg", "img/aba/p07.jpg", "img/aba/p08.jpg", "img/aba/p09.jpg", "img/aba/p10.jpg", "img/aba/p11.jpg"], label: { en: "FLIP THROUGH THE BOOK", he: "דפדפו בספרון" } },
-      { type: "loop", src: "video/aba.mp4", wide: true, width: "content" }
+      { type: "book", pages: ["img/aba/p01.jpg", "img/aba/p02.jpg", "img/aba/p03.jpg", "img/aba/p04.jpg", "img/aba/p05.jpg", "img/aba/p06.jpg", "img/aba/p07.jpg", "img/aba/p08.jpg", "img/aba/p09.jpg", "img/aba/p10.jpg", "img/aba/p11.jpg"], label: { en: "FLIP THROUGH THE BOOK", he: "דפדפו בספרון" } }
     ]
   },
   {
