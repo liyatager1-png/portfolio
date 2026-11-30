@@ -75,8 +75,8 @@ const WORKS = [
     id: "keren",
     cover: "img/cover_keren.jpg",
     card: "img/keren_hero.jpg",
-    title: { en: "KEREN OR STUDIO - WEBSITE", he: "סטודיו קרן אור - אתר" },
-    short: { en: "KEREN OR WEBSITE", he: "קרן אור אתר" },
+    title: { en: "KEREN OR STUDIO", he: "סטודיו קרן אור" },
+    short: { en: "KEREN OR STUDIO", he: "סטודיו קרן אור" },
     subtitle: { en: "A live website for a dance studio - desktop and mobile", he: "אתר פעיל לסטודיו למחול - מחשב ומובייל" },
     meta: [
       { k: { en: "CLIENT", he: "לקוחה" }, v: { en: "Keren Or dance studio, Hod HaSharon", he: "סטודיו קרן אור, הוד השרון" } },
