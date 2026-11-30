@@ -82,7 +82,8 @@ const WORKS = [
       { k: { en: "CLIENT", he: "לקוחה" }, v: { en: "Keren Or dance studio, Hod HaSharon", he: "סטודיו קרן אור, הוד השרון" } },
       { k: { en: "ROLE", he: "תפקיד" }, v: { en: "UX/UI, design, build", he: "UX/UI, עיצוב, בנייה" } },
       { k: { en: "FORMAT", he: "פורמט" }, v: { en: "Responsive website", he: "אתר רספונסיבי" } },
-      { k: { en: "STATUS", he: "סטטוס" }, v: { en: "Live", he: "באוויר" } }
+      { k: { en: "STATUS", he: "סטטוס" }, v: { en: "Live", he: "באוויר" } },
+      { k: { en: "TOOLS", he: "כלים" }, v: { en: "Claude (AI)", he: "Claude (AI)" } }
     ],
     hero: "img/keren_hero.jpg",
     overview: {
@@ -126,7 +127,8 @@ const WORKS = [
       { k: { en: "CLIENT", he: "לקוחה" }, v: { en: "Keren Or dance studio", he: "הסטודיו למחול קרן אור" } },
       { k: { en: "ROLE", he: "תפקיד" }, v: { en: "Concept, design, production", he: "קונספט, עיצוב, הפקה" } },
       { k: { en: "FORMAT", he: "פורמט" }, v: { en: "Box, 4 card decks, booklet", he: "קופסה, 4 חפיסות, חוברת" } },
-      { k: { en: "FOR", he: "למי" }, v: { en: "Dancers of all ages", he: "רקדניות בכל הגילאים" } }
+      { k: { en: "FOR", he: "למי" }, v: { en: "Dancers of all ages", he: "רקדניות בכל הגילאים" } },
+      { k: { en: "TOOLS", he: "כלים" }, v: { en: "Illustrator, InDesign, Photoshop", he: "Illustrator, InDesign, Photoshop" } }
     ],
     hero: "img/body_hero.jpg",
     overview: {
@@ -149,7 +151,8 @@ const WORKS = [
       { k: { en: "COURSE", he: "קורס" }, v: { en: "Typography, 1st year - Shenkar", he: "טיפוגרפיה, שנה א׳ - שנקר" } },
       { k: { en: "ROLE", he: "תפקיד" }, v: { en: "Typography, layout", he: "טיפוגרפיה ועימוד" } },
       { k: { en: "FORMAT", he: "פורמט" }, v: { en: "12\" sleeve, label, booklet", he: "עטיפה, מדבקה, חוברת" } },
-      { k: { en: "TYPE", he: "סוג" }, v: { en: "Print", he: "דפוס" } }
+      { k: { en: "TYPE", he: "סוג" }, v: { en: "Print", he: "דפוס" } },
+      { k: { en: "TOOLS", he: "כלים" }, v: { en: "Illustrator, InDesign, Photoshop", he: "Illustrator, InDesign, Photoshop" } }
     ],
     hero: "img/blond_hero.jpg",
     overview: {
@@ -270,7 +273,8 @@ const WORKS = [
       { k: { en: "COURSE", he: "קורס" }, v: { en: "Typography, 1st year, sem. B - Shenkar", he: "טיפוגרפיה, שנה א׳, סמסטר ב׳ - שנקר" } },
       { k: { en: "TYPE", he: "סוג" }, v: { en: "Typographic hierarchy", he: "היררכיה טיפוגרפית" } },
       { k: { en: "FORMAT", he: "פורמט" }, v: { en: "A3 poster", he: "פוסטר A3" } },
-      { k: { en: "SERIES", he: "סדרה" }, v: { en: "\"Six Zeros\", dir. Nir Bergman", he: "״שישה אפסים״, בבימוי ניר ברגמן" } }
+      { k: { en: "SERIES", he: "סדרה" }, v: { en: "\"Six Zeros\", dir. Nir Bergman", he: "״שישה אפסים״, בבימוי ניר ברגמן" } },
+      { k: { en: "TOOLS", he: "כלים" }, v: { en: "Illustrator", he: "Illustrator" } }
     ],
     hero: "img/sixzeros_hero.jpg",
     overview: {
@@ -290,7 +294,8 @@ const WORKS = [
       { k: { en: "COURSE", he: "קורס" }, v: { en: "Graphic Design, 1st year, sem. B - Shenkar", he: "עיצוב גרפי, שנה א׳, סמסטר ב׳ - שנקר" } },
       { k: { en: "TYPE", he: "סוג" }, v: { en: "Final project - object series", he: "הגשה סופית - סדרת אובייקטים" } },
       { k: { en: "MOVEMENT", he: "זרם" }, v: { en: "Bauhaus", he: "באוהאוס" } },
-      { k: { en: "FORMAT", he: "פורמט" }, v: { en: "Poster, 9 objects", he: "פוסטר, 9 אובייקטים" } }
+      { k: { en: "FORMAT", he: "פורמט" }, v: { en: "Poster, 9 objects", he: "פוסטר, 9 אובייקטים" } },
+      { k: { en: "TOOLS", he: "כלים" }, v: { en: "Illustrator", he: "Illustrator" } }
     ],
     hero: "img/salon_hero.jpg",
     overview: {
@@ -310,7 +315,8 @@ const WORKS = [
       { k: { en: "COURSE", he: "קורס" }, v: { en: "Graphic Design, 1st year, sem. A - Shenkar", he: "עיצוב גרפי, שנה א׳, סמסטר א׳ - שנקר" } },
       { k: { en: "TYPE", he: "סוג" }, v: { en: "Final project - object research", he: "הגשה סופית - חקירת חפץ" } },
       { k: { en: "OBJECT", he: "חפץ" }, v: { en: "Eyelash curler", he: "מעגל ריסים" } },
-      { k: { en: "OUTPUT", he: "תוצר" }, v: { en: "40 new signs", he: "40 סימנים חדשים" } }
+      { k: { en: "OUTPUT", he: "תוצר" }, v: { en: "40 new signs", he: "40 סימנים חדשים" } },
+      { k: { en: "TOOLS", he: "כלים" }, v: { en: "Illustrator", he: "Illustrator" } }
     ],
     hero: "img/eyelash_hero.jpg",
     overview: {
@@ -330,7 +336,8 @@ const WORKS = [
       { k: { en: "COURSE", he: "קורס" }, v: { en: "Graphic Design, 1st year - Shenkar", he: "עיצוב גרפי, שנה א׳ - שנקר" } },
       { k: { en: "TYPE", he: "סוג" }, v: { en: "3D interpretation", he: "פרשנות תלת-ממדית" } },
       { k: { en: "SOURCE", he: "מקור" }, v: { en: "Josef Müller-Brockmann, musica viva", he: "יוזף מילר-ברוקמן, musica viva" } },
-      { k: { en: "FORMAT", he: "פורמט" }, v: { en: "Poster, 3D model, video", he: "פוסטר, מודל, וידאו" } }
+      { k: { en: "FORMAT", he: "פורמט" }, v: { en: "Poster, 3D model, video", he: "פוסטר, מודל, וידאו" } },
+      { k: { en: "TOOLS", he: "כלים" }, v: { en: "Illustrator, CapCut, physical materials", he: "Illustrator, CapCut, חומרים פיזיים" } }
     ],
     hero: "img/poster3d_hero.jpg",
     overview: {
