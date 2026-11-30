@@ -36,10 +36,13 @@
 
   function home(r){
     const L=r.lang;
-    const strip = WORKS.map(w=>`<a class="item" href="${link(L,'work',w.id)}"><span class="t">${esc(w.short[L])}</span><div class="c"><img src="${w.cover}" alt="${esc(w.short[L])}" loading="lazy"></div></a>`).join('');
+    const item = (w,i)=>`<a class="item" href="${link(L,'work',w.id)}"><div class="c"><img src="${w.cover}" alt="${esc(w.short[L])}" loading="${i<16?'eager':'lazy'}"></div><span class="t">${esc(w.short[L])}</span></a>`;
+    const COLS=8, rows=[];
+    for(let i=0;i<WORKS.length;i+=COLS) rows.push(WORKS.slice(i,i+COLS));
+    const strip = rows.map((r,ri)=>`<div class="strip" style="--k:${r.length}">${r.map((w,j)=>item(w,ri*COLS+j)).join('')}</div>`).join('');
     const cards = WORKS.map((w,i)=>`<a class="card ${w.cardFit==='contain'?'contain':''}" href="${link(L,'work',w.id)}"><img src="${w.card}" alt="" loading="${i<2?'eager':'lazy'}" style="${w.cardPos?'object-position:'+w.cardPos:''}"><span>${esc(w.short[L])}</span></a>`).join('');
     return `<main>
-      <div class="strip-wrap"><div class="strip" style="--n:${WORKS.length}">${strip}</div></div>
+      <div class="strip-wrap"><div class="sel-head">${L==='he'?'עבודות נבחרות':'Selected Works'}<sup>(${WORKS.length})</sup></div><div class="grid-home">${strip}</div></div>
       <div class="home-mobile"><div class="cards">${cards}</div><a class="about-big" href="${link(L,'about')}">${UI.about[L]}</a></div>
     </main>`;
   }
@@ -127,13 +130,14 @@
   }
 
   function bind(){
-    const strip=app.querySelector('.strip');
-    if(strip){
+    app.querySelectorAll('.strip').forEach(strip=>{
+      {
       strip.querySelectorAll('.item').forEach(it=>{
         it.addEventListener('mouseenter',()=>{ strip.querySelectorAll('.item.on').forEach(x=>x.classList.remove('on')); it.classList.add('on'); strip.classList.add('hov'); });
         it.addEventListener('mouseleave',()=>{ it.classList.remove('on'); strip.classList.remove('hov'); });
       });
-    }
+      }
+    });
     app.querySelectorAll('.book').forEach(bk=>{
       const imgs=[...bk.querySelectorAll('.bk-page img')], th=[...bk.querySelectorAll('.bk-thumbs button')], n=imgs.length, cnt=bk.querySelector('.bk-count span');
       let i=0;
