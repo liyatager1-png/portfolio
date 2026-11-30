@@ -56,7 +56,7 @@
     if(b.type==='text') return `<div class="${cls}">${b.label?`<div class="lab">${esc(b.label[L])}</div>`:''}<p class="txt">${esc(b.text[L])}</p></div>`;
     if(b.type==='row') return `<div class="${cls} row-imgs">${b.items.map(([src,r])=>`<img src="${src}" alt="" loading="lazy" style="flex:${r} 1 0;aspect-ratio:${r}">`).join('')}</div>`;
     if(b.type==='deck') return `<div class="blk full deck">
-      <div class="dk-tabs">${b.decks.map((d,i)=>`<button class="${i===0?'on':''}" data-i="${i}"><i style="background:${d.color}"></i>${esc(d.name[L].split(' - ')[0])}</button>`).join('')}</div>
+      <div class="dk-tabs">${b.decks.map((d,i)=>`<button class="${i===0?'on':''}" data-i="${i}" style="--dc:${d.color}">${esc(d.name[L].split(' - ')[0])}</button>`).join('')}</div>
       ${b.decks.map((d,i)=>`<div class="dk-pane ${i===0?'on':''}" style="--dc:${d.color}">
         <p class="dk-name">${esc(d.name[L])}</p><p class="dk-desc">${esc(d.desc[L])}</p>
         <div class="dk-cards">${d.cards.map(c=>`<button class="dk-card" aria-label="flip"><span class="in"><img class="b" src="img/deck/c${c}b.jpg" alt="" loading="lazy"><img class="f" src="img/deck/c${c}f.jpg" alt="" loading="lazy"></span></button>`).join('')}</div>

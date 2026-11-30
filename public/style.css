@@ -207,9 +207,9 @@ html[dir=rtl] .pill{font-weight:400}
 /* card deck */
 .deck{background:#F3F1ED;padding:30px 24px 24px;border-radius:4px;text-align:center}
 .dk-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-.dk-tabs button{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(0,0,0,.18);border-radius:30px;padding:7px 14px;font-size:13px;transition:border-color .2s,background .2s}
-.dk-tabs button i{width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
-.dk-tabs button.on{border-color:var(--ink);background:#fff}
+.dk-tabs button{border:1px solid transparent;border-radius:30px;padding:7px 16px;font-size:13px;color:var(--ink);background:color-mix(in srgb,var(--dc) 55%,#fff);transition:background .2s,border-color .2s}
+.dk-tabs button:hover{background:var(--dc)}
+.dk-tabs button.on{background:var(--dc);border-color:var(--ink)}
 .dk-pane{display:none}
 .dk-pane.on{display:block;animation:dkin .35s ease}
 @keyframes dkin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
