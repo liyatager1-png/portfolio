@@ -94,6 +94,7 @@ const WORKS = [
     },
     overviewLink: { url: "https://kerenorstudio.co.il", text: { en: "VISIT THE WEBSITE ↗", he: "לאתר ↗" } },
     blocks: [
+      { type: "loop", src: "video/keren_reel.mp4", srcWide: "video/keren_reel_wide.mp4", width: "full" },
       { type: "image", src: "img/keren_phones.jpg", width: "full" }
     ]
   },
