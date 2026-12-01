@@ -96,7 +96,7 @@ const WORKS = [
     blocks: [
       { type: "loop", src: "video/keren_reel.mp4", srcWide: "video/keren_reel_wide.mp4", width: "full" },
       { type: "image", src: "img/keren_desktop2.jpg", width: "full" },
-      { type: "image", src: "img/keren_phones2.jpg", width: "full" }
+      { type: "image", src: "img/keren_phones3.jpg", width: "full" }
     ]
   },
   {
