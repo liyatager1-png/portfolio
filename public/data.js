@@ -26,6 +26,7 @@ const SITE = {
   email: "liyatager1@gmail.com",
   whatsapp: "972546500170",
   instagram: "visualiya_",
+  linkedin: "liyatager",
   cv: "cv.pdf",
   about: {
     portrait: "img/portrait.jpg",

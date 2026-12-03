@@ -10,6 +10,7 @@
     mail:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg>',
     whatsapp:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.4 18.6z"/><path d="M9.2 8.6c.3-.6 1-.6 1.2 0l.5 1.3c.1.3 0 .6-.2.8l-.5.5c.6 1.2 1.6 2.2 2.8 2.8l.5-.5c.2-.2.5-.3.8-.2l1.3.5c.6.2.6.9 0 1.2-.8.5-1.9.6-2.8.1a8 8 0 0 1-3.9-3.9c-.4-.9-.3-2 .3-2.6z" fill="#fff" stroke="none"/></svg>',
     instagram:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.2" cy="6.8" r=".6" fill="#fff"/></svg>',
+    linkedin:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5v6M8 7.6v.1M11.5 16.5v-6M11.5 13.2c0-1.6 1-2.7 2.4-2.7s2.1 1 2.1 2.6v3.4"/></svg>',
     cv:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h7.5l4 4v13h-11.5z"/><path d="M14 3.5v4h4M9.5 12.5h5M9.5 16h5"/></svg>'
   };
 
@@ -106,7 +107,7 @@
 
   function about(r){
     const L=r.lang, A=SITE.about;
-    const c=[['mail','mailto:'+SITE.email],['whatsapp','https://wa.me/'+SITE.whatsapp],['instagram','https://www.instagram.com/'+SITE.instagram+'/'],['cv',SITE.cv]];
+    const c=[['mail','mailto:'+SITE.email],['whatsapp','https://wa.me/'+SITE.whatsapp],['instagram','https://www.instagram.com/'+SITE.instagram+'/'],['linkedin','https://www.linkedin.com/in/'+SITE.linkedin+'/'],['cv',SITE.cv]];
     return `<main class="about">
       <div class="ab-hero">
         <h1 class="ab-words">${A.words[L].map(esc).join('<br>')}</h1>
