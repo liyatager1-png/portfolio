@@ -100,7 +100,7 @@ const WORKS = [
       { type: "image", src: "img/echo_icon.jpg", width: "content" },
       { type: "text", label: { en: "(03) PROCESS", he: "(03) התהליך" },
         text: { en: "I designed and built the app myself, together with Claude (AI).", he: "עיצבתי ובניתי את האפליקציה בעצמי, יחד עם Claude (AI)." } },
-      { type: "film", src: "video/echo.mp4", poster: "img/echo_hero.jpg", label: { en: "WATCH THE VIDEO (SOUND ON)", he: "צפייה בסרטון (עם סאונד)" } }
+      { type: "film", src: "video/echo_final.mp4", poster: "img/echo_hero.jpg", label: { en: "WATCH THE VIDEO (SOUND ON)", he: "צפייה בסרטון (עם סאונד)" } }
     ]
   },
   {
