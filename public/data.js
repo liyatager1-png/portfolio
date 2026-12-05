@@ -369,27 +369,6 @@ const WORKS = [
     blocks: []
   },
   {
-    id: "eyelash",
-    cover: "img/cover_eyelash.jpg",
-    card: "img/cover_eyelash.jpg",
-    title: { en: "EYELASH CURLER - 40 SIGNS", he: "מעגל ריסים - 40 סימנים" },
-    short: { en: "EYELASH CURLER", he: "מעגל ריסים" },
-    subtitle: { en: "Researching an everyday object and turning it into a sign system", he: "חקירה של חפץ יומיומי והפיכתו למערכת סימנים" },
-    meta: [
-      { k: { en: "COURSE", he: "קורס" }, v: { en: "Graphic Design, 1st year, sem. A - Shenkar", he: "עיצוב גרפי, שנה א׳, סמסטר א׳ - שנקר" } },
-      { k: { en: "TYPE", he: "סוג" }, v: { en: "Final project - object research", he: "הגשה סופית - חקירת חפץ" } },
-      { k: { en: "OBJECT", he: "חפץ" }, v: { en: "Eyelash curler", he: "מעגל ריסים" } },
-      { k: { en: "OUTPUT", he: "תוצר" }, v: { en: "40 new signs", he: "40 סימנים חדשים" } },
-      { k: { en: "TOOLS", he: "כלים" }, v: { en: "Illustrator", he: "Illustrator" } }
-    ],
-    hero: "img/eyelash_hero.jpg",
-    overview: {
-      en: "An eyelash curler, broken into parts and rebuilt as 40 new signs.",
-      he: "מעגל ריסים, מפורק לחלקים ונבנה מחדש כ-40 סימנים חדשים."
-    },
-    blocks: []
-  },
-  {
     id: "poster3d",
     cover: "img/cover_poster3d.jpg",
     card: "img/cover_poster3d.jpg",
