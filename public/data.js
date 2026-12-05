@@ -27,6 +27,33 @@ const SITE = {
   whatsapp: "972546500170",
   instagram: "visualiya_",
   linkedin: "liyatager",
+  // "Work with me" page: questions build a ready message for WhatsApp / email
+  brief: {
+    title: { en: "Let's work together", he: "בואו נעבוד יחד" },
+    intro: { en: "A few quick questions, and I'll put together a message ready to send.", he: "כמה שאלות קצרות, ותקבלו הודעה מוכנה לשליחה." },
+    questions: [
+      { key: "what", multi: true, label: { en: "What do you need?", he: "מה צריך?" },
+        line: { en: "I need help with", he: "אשמח לעזרה עם" },
+        options: [ { en: "Website", he: "אתר" }, { en: "Landing page", he: "דף נחיתה" }, { en: "App (UX/UI)", he: "אפליקציה (UX/UI)" }, { en: "Branding & logo", he: "מיתוג ולוגו" }, { en: "Print & packaging", he: "דפוס ואריזה" }, { en: "Something else", he: "משהו אחר" } ] },
+      { key: "for", label: { en: "What's it for?", he: "בשביל מה?" },
+        line: { en: "It's for", he: "זה בשביל" },
+        options: [ { en: "a small business", he: "עסק קטן" }, { en: "a startup", he: "סטארטאפ" }, { en: "an event", he: "אירוע" }, { en: "a personal project", he: "פרויקט אישי" } ] },
+      { key: "when", label: { en: "When?", he: "מתי?" },
+        line: { en: "Timing", he: "זמנים" },
+        options: [ { en: "as soon as possible", he: "כמה שיותר מהר" }, { en: "within a month", he: "בחודש הקרוב" }, { en: "flexible", he: "גמיש" } ] },
+      { key: "budget", label: { en: "Estimated budget", he: "תקציב משוער" },
+        line: { en: "Budget", he: "תקציב" },
+        options: [ { en: "up to ₪2,000", he: "עד 2,000 ₪" }, { en: "₪2,000–5,000", he: "בין 2,000 ל־5,000 ₪" }, { en: "₪5,000+", he: "5,000 ₪ ומעלה" }, { en: "not sure yet", he: "עוד לא יודעים" } ] }
+    ],
+    name: { en: "Your name", he: "השם שלך" },
+    about: { en: "A few words about the project", he: "כמה מילים על הפרויקט" },
+    preview: { en: "YOUR MESSAGE", he: "ההודעה שלך" },
+    hello: { en: "Hi Liya", he: "היי לייה" },
+    iam: { en: "I'm", he: "אני" },
+    from: { en: "(I found you through your portfolio)", he: "(הגעתי דרך תיק העבודות שלך)" },
+    subject: { en: "New project", he: "פרויקט חדש" },
+    send: { whatsapp: { en: "Send on WhatsApp", he: "שליחה בוואטסאפ" }, mail: { en: "Send by email", he: "שליחה במייל" } }
+  },
   cv: "cv.pdf",
   about: {
     portrait: "img/portrait.jpg",

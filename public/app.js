@@ -1,7 +1,7 @@
 (function(){
   const app = document.getElementById('app');
   const UI = {
-    about:{en:'ABOUT',he:'אודות'}, back:{en:'BACK',he:'חזרה'},
+    about:{en:'ABOUT',he:'אודות'}, talk:{en:"LET'S TALK",he:'בואו נדבר'}, back:{en:'BACK',he:'חזרה'},
     overview:{en:'(OVERVIEW)',he:'(על הפרויקט)'},
     education:{en:'(EDUCATION)',he:'(השכלה)'}, skills:{en:'(SKILLS)',he:'(כישורים)'}, contact:{en:'(CONTACT)',he:'(יצירת קשר)'}
   };
@@ -26,7 +26,7 @@
     const other = r.lang==='en'?'he':'en';
     const here = r.page==='home'?link(other,'home'):link(other,r.page,r.id);
     return `<header class="hdr"><div class="hdr-row">
-      <div class="hdr-side"><a class="pill ${r.page==='about'?'hidden':''}" href="${link(r.lang,'about')}">${UI.about[r.lang]}</a></div>
+      <div class="hdr-side"><a class="pill ${r.page==='about'?'hidden':''}" href="${link(r.lang,'about')}">${UI.about[r.lang]}</a><a class="pill talk ${r.page==='start'?'hidden':''}" href="${link(r.lang,'start')}">${UI.talk[r.lang]}</a></div>
       <a class="hdr-name" href="${link(r.lang,'home')}">${SITE.name[r.lang]}</a>
       <div class="hdr-side end"><div class="lang ${r.lang}" dir="ltr" data-to="${here}"><span class="knob"></span>
         <a class="${r.lang==='en'?'on':''}" href="${here}">EN</a>
@@ -44,7 +44,7 @@
     const cards = WORKS.map((w,i)=>`<a class="card ${w.cardFit==='contain'?'contain':''}" href="${link(L,'work',w.id)}"><img src="${w.card}" alt="" loading="${i<2?'eager':'lazy'}" style="${w.cardPos?'object-position:'+w.cardPos:''}"><span>${esc(w.short[L])}</span></a>`).join('');
     return `<main>
       <div class="strip-wrap"><div class="sel-head">${L==='he'?'עבודות נבחרות':'Selected Works'}<sup>(${WORKS.length})</sup></div><div class="grid-home">${strip}</div></div>
-      <div class="home-mobile"><div class="cards">${cards}</div><a class="about-big" href="${link(L,'about')}">${UI.about[L]}</a></div>
+      <div class="home-mobile"><div class="cards">${cards}</div><a class="talk-big" href="${link(L,'start')}">${SITE.brief.title[L]} ${L==='he'?'←':'→'}</a><a class="about-big" href="${link(L,'about')}">${UI.about[L]}</a></div>
     </main>`;
   }
 
@@ -101,7 +101,7 @@
       <section class="row"><div class="lab">${UI.overview[L]}</div><div class="body"><p class="ov-text">${esc(w.overview[L])}</p>${ovLink}</div></section>
       <div class="blocks">${w.blocks.map(b=>block(b,L)).join('')}</div>
       <div class="end-back">${backLink(L)}</div>
-      <div class="home-mobile"><a class="about-big" href="${link(L,'about')}">${UI.about[L]}</a></div>
+      <div class="home-mobile"><a class="talk-big" href="${link(L,'start')}">${SITE.brief.title[L]} ${L==='he'?'←':'→'}</a><a class="about-big" href="${link(L,'about')}">${UI.about[L]}</a></div>
     </main>`;
   }
 
@@ -117,7 +117,30 @@
       <div class="ab-cols">
         <div><h4>${UI.education[L]}</h4><p>${esc(A.education[L])}</p></div>
         <div><h4>${UI.skills[L]}</h4><p class="chips">${A.skills[L].split(/\n| · /).map((x,i,arr)=>`<span>${esc(x)}${i<arr.length-1?'&nbsp;·':''}</span>`).join(' ')}</p></div>
-        <div><h4>${UI.contact[L]}</h4><div class="contact">${c.map(([k,u])=>`<a href="${u}" target="_blank" rel="noopener" aria-label="${k}">${ICONS[k]}</a>`).join('')}</div></div>
+        <div><h4>${UI.contact[L]}</h4><div class="contact">${c.map(([k,u])=>`<a href="${u}" target="_blank" rel="noopener" aria-label="${k}">${ICONS[k]}</a>`).join('')}</div><a class="ab-talk" href="${link(L,'start')}">${SITE.brief.title[L]} ${L==='he'?'←':'→'}</a></div>
+      </div>
+    </main>`;
+  }
+
+  function start(r){
+    const L=r.lang, B=SITE.brief;
+    return `<main class="start">
+      <h1 class="st-title">${esc(B.title[L])}</h1>
+      <p class="st-intro">${esc(B.intro[L])}</p>
+      <div class="st-grid">
+        <form class="st-form" onsubmit="return false">
+          ${B.questions.map(q=>`<fieldset data-key="${q.key}" data-multi="${q.multi?1:0}"><legend>${esc(q.label[L])}</legend><div class="st-chips">${q.options.map((o,i)=>`<button type="button" data-i="${i}">${esc(o[L])}</button>`).join('')}</div></fieldset>`).join('')}
+          <label class="st-field"><span>${esc(B.name[L])}</span><input name="name" autocomplete="name"></label>
+          <label class="st-field"><span>${esc(B.about[L])}</span><textarea name="about" rows="3"></textarea></label>
+        </form>
+        <aside class="st-preview">
+          <div class="lab">${esc(B.preview[L])}</div>
+          <div class="st-bubble"></div>
+          <div class="st-send">
+            <a class="st-btn wa" target="_blank" rel="noopener">${ICONS.whatsapp}<span>${esc(B.send.whatsapp[L])}</span></a>
+            <a class="st-btn ml" target="_blank" rel="noopener">${ICONS.mail}<span>${esc(B.send.mail[L])}</span></a>
+          </div>
+        </aside>
       </div>
     </main>`;
   }
@@ -130,10 +153,10 @@
     if(last && last.page==='home') scrollMem[last.lang]=window.scrollY;
     localStorage.setItem('lang',r.lang);
     document.documentElement.lang=r.lang; document.documentElement.dir=r.lang==='he'?'rtl':'ltr';
-    const view = r.page==='work'?work(r):r.page==='about'?about(r):home(r);
+    const view = r.page==='work'?work(r):r.page==='about'?about(r):r.page==='start'?start(r):home(r);
     app.innerHTML = header(r)+view+`<div class="fs"><button class="x" aria-label="close">✕</button><video controls playsinline></video></div>`;
     const w = r.page==='work'&&WORKS.find(x=>x.id===r.id);
-    document.title = (w? w.title[r.lang]+' - ':'')+SITE.name[r.lang];
+    document.title = (w? w.title[r.lang]+' - ':r.page==='start'?SITE.brief.title[r.lang]+' - ':'')+SITE.name[r.lang];
     const can=document.querySelector('link[rel=canonical]'); if(can) can.href='https://liyatager.com'+location.pathname;
     const md=document.querySelector('meta[name=description]'); if(md&&w) md.content=w.subtitle[r.lang]+' - '+w.overview[r.lang];
     window.scrollTo(0, r.page==='home' && scrollMem[r.lang] ? scrollMem[r.lang] : 0);
@@ -150,6 +173,33 @@
       });
       }
     });
+    const st=app.querySelector('.start');
+    if(st){
+      const L=document.documentElement.lang, B=SITE.brief, sel={};
+      const msg=()=>{
+        const f=st.querySelector('form'), name=f.name.value.trim(), ab=f.about.value.trim(), out=[B.hello[L]+(L==='he'?',':',')];
+        if(name) out.push(B.iam[L]+' '+name+'.');
+        B.questions.forEach(q=>{ const v=(sel[q.key]||[]).map(i=>q.options[i][L]); if(v.length) out.push(q.line[L]+': '+v.join(', ')+'.'); });
+        if(ab) out.push((L==='he'?'קצת על הפרויקט: ':'About the project: ')+ab);
+        out.push(B.from[L]);
+        return out;
+      };
+      const upd=()=>{
+        const lines=msg(), text=lines.join('\n');
+        st.querySelector('.st-bubble').innerHTML=lines.map(l=>`<p>${esc(l)}</p>`).join('');
+        st.querySelector('.wa').href='https://wa.me/'+SITE.whatsapp+'?text='+encodeURIComponent(text);
+        st.querySelector('.ml').href='mailto:'+SITE.email+'?subject='+encodeURIComponent(B.subject[L]+(f2().name.value.trim()?' - '+f2().name.value.trim():''))+'&body='+encodeURIComponent(text);
+      };
+      const f2=()=>st.querySelector('form');
+      st.querySelectorAll('fieldset').forEach(fs=>{
+        const k=fs.dataset.key, multi=fs.dataset.multi==='1', bs=[...fs.querySelectorAll('button')];
+        bs.forEach(b=>b.onclick=()=>{ const i=+b.dataset.i; let s=sel[k]||[];
+          if(multi) s=s.includes(i)?s.filter(x=>x!==i):[...s,i]; else s=s[0]===i?[]:[i];
+          sel[k]=s; bs.forEach(x=>x.classList.toggle('on',s.includes(+x.dataset.i))); upd(); });
+      });
+      st.querySelectorAll('input,textarea').forEach(x=>x.oninput=upd);
+      upd();
+    }
     app.querySelectorAll('.deck').forEach(dk=>{
       const tabs=[...dk.querySelectorAll('.dk-tabs button')], panes=[...dk.querySelectorAll('.dk-pane')];
       tabs.forEach((t,i)=>t.onclick=()=>{ tabs.forEach((x,j)=>x.classList.toggle('on',i===j)); panes.forEach((p,j)=>p.classList.toggle('on',i===j)); });
