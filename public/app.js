@@ -128,12 +128,13 @@
       <h1 class="st-title">${esc(B.title[L])}</h1>
       <p class="st-intro">${esc(B.intro[L])}</p>
       <form class="st-form" novalidate>
-        ${B.questions.map(q=>`<fieldset data-key="${q.key}" data-multi="${q.multi?1:0}"><legend>${esc(q.label[L])}</legend><div class="st-chips">${q.options.map((o,i)=>`<button type="button" data-i="${i}">${esc(o[L])}</button>`).join('')}</div></fieldset>`).join('')}
+        ${B.questions.map((q,qi)=>`<fieldset data-key="${q.key}" data-multi="${q.multi?1:0}"><legend class="st-q"><i>0${qi+1}</i>${esc(q.label[L])}</legend><div class="st-chips">${q.options.map((o,i)=>`<button type="button" data-i="${i}">${esc(o[L])}</button>`).join('')}</div></fieldset>`).join('')}
+        <div class="st-sec"><p class="st-q"><i>0${B.questions.length+1}</i>${esc(B.details[L])}</p>
         <div class="st-row">
           <label class="st-field"><span>${esc(B.name[L])} *</span><input name="name" autocomplete="name" required></label>
           <label class="st-field"><span>${esc(B.contact[L])} *</span><input name="contact" autocomplete="email" required></label>
         </div>
-        <label class="st-field"><span>${esc(B.about[L])}</span><textarea name="about" rows="3"></textarea></label>
+        <label class="st-field"><span>${esc(B.about[L])}</span><textarea name="about" rows="3"></textarea></label></div>
         <p class="st-msg" role="status"></p>
         <button class="st-btn" type="submit">${esc(B.submit[L])}</button>
       </form>

@@ -42,6 +42,7 @@ const SITE = {
         line: { en: "Timing", he: "זמנים" },
         options: [ { en: "as soon as possible", he: "כמה שיותר מהר" }, { en: "within a month", he: "בחודש הקרוב" }, { en: "flexible", he: "גמיש" } ] }
     ],
+    details: { en: "How can I reach you?", he: "איך אפשר לחזור אליך?" },
     name: { en: "Your name", he: "השם שלך" },
     about: { en: "A few words about the project", he: "כמה מילים על הפרויקט" },
     contact: { en: "Phone or email", he: "טלפון או מייל" },
