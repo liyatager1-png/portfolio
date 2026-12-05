@@ -367,3 +367,9 @@ textarea.st-in{height:auto;min-height:76px;padding:14px 16px}
 textarea.st-in{border-radius:26px;padding:14px 20px;height:auto}
 .st-btn{background:var(--ink)}
 textarea.st-in{resize:none}
+/* dropdown options as a vertical list */
+.st-dd-list{display:flex;flex-direction:column;gap:4px;padding:8px}
+.st-dd-list li{background:transparent;border-radius:999px;padding:11px 16px;justify-content:space-between}
+.st-dd-list li:hover{background:#E8E1D9}
+.st-dd-list li[aria-selected=true]{background:#E8E1D9;color:var(--ink)}
+.st-dd-list li[aria-selected=true] svg{display:block;color:var(--ink)}
