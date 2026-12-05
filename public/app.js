@@ -128,13 +128,12 @@
       <h1 class="st-title">${esc(B.title[L])}</h1>
       <p class="st-intro">${esc(B.intro[L])}</p>
       <form class="st-form" novalidate>
-        ${B.questions.map((q,qi)=>`<fieldset data-key="${q.key}" data-multi="${q.multi?1:0}"><legend class="st-q"><i>0${qi+1}</i>${esc(q.label[L])}</legend><div class="st-dd"><button type="button" class="st-dd-btn" aria-haspopup="listbox" aria-expanded="false"><span class="v" data-ph="${esc((q.multi?B.pickMany:B.pick)[L])}">${esc((q.multi?B.pickMany:B.pick)[L])}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><ul class="st-dd-list" role="listbox"${q.multi?' aria-multiselectable="true"':''}>${q.options.map((o,i)=>`<li role="option" data-i="${i}" aria-selected="false">${esc(o[L])}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></li>`).join('')}</ul></div></fieldset>`).join('')}
-        <div class="st-sec"><p class="st-q"><i>0${B.questions.length+1}</i>${esc(B.details[L])}</p>
-        <div class="st-row">
+        <div class="st-grid2">
+        ${B.questions.map(q=>`<fieldset class="st-f-${q.key}" data-key="${q.key}" data-multi="${q.multi?1:0}"><div class="st-dd"><button type="button" class="st-dd-btn" aria-haspopup="listbox" aria-expanded="false"><span class="txt"><span class="ql">${esc(q.label[L])}</span><span class="v"></span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><ul class="st-dd-list" role="listbox"${q.multi?' aria-multiselectable="true"':''}>${q.options.map((o,i)=>`<li role="option" data-i="${i}" aria-selected="false">${esc(o[L])}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></li>`).join('')}</ul></div></fieldset>`).join('')}
           <input class="st-in" name="name" autocomplete="name" required placeholder="${esc(B.name[L])} *" aria-label="${esc(B.name[L])}">
           <input class="st-in" name="contact" autocomplete="email" required placeholder="${esc(B.contact[L])} *" aria-label="${esc(B.contact[L])}">
+          <textarea class="st-in st-f-about" name="about" rows="4" placeholder="${esc(B.about[L])}" aria-label="${esc(B.about[L])}"></textarea>
         </div>
-        <textarea class="st-in" name="about" rows="4" placeholder="${esc(B.about[L])}" aria-label="${esc(B.about[L])}"></textarea></div>
         <p class="st-msg" role="status"></p>
         <button class="st-btn" type="submit">${esc(B.submit[L])}</button>
       </form>
@@ -180,7 +179,7 @@
         lis.forEach(li=>li.onclick=e=>{ e.stopPropagation(); const i=+li.dataset.i; let s=sel[k]||[];
           if(multi) s=s.includes(i)?s.filter(x=>x!==i):[...s,i]; else s=[i];
           sel[k]=s; lis.forEach(x=>x.setAttribute('aria-selected',s.includes(+x.dataset.i)));
-          v.textContent=s.length?s.map(j=>q.options[j][L]).join(', '):v.dataset.ph; dd.classList.toggle('has',s.length>0);
+          v.textContent=s.map(j=>q.options[j][L]).join(', '); dd.classList.toggle('has',s.length>0);
           if(!multi){ dd.classList.remove('open'); btn.setAttribute('aria-expanded','false'); } });
       });
       if(!window.__stdd){ window.__stdd=1; document.addEventListener('click',()=>document.querySelectorAll('.st-dd.open').forEach(d=>{ d.classList.remove('open'); d.querySelector('.st-dd-btn').setAttribute('aria-expanded','false'); })); }
