@@ -343,3 +343,27 @@ textarea.st-in{height:auto;min-height:76px;padding:14px 16px}
   .st-dd-btn,.st-in{height:48px}
   textarea.st-in{min-height:64px}
 }
+
+/* work with me: black outlined pills + beige answer tag (matches site buttons) */
+.st-dd-btn,.st-in{background:transparent;border:1.5px solid var(--ink);border-radius:999px;height:52px}
+.st-dd-btn{padding:0 6px 0 0;padding-inline:20px 6px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.st-dd-btn .ql{color:var(--ink);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-dd.has .st-dd-btn .ql{font-size:15px}
+.st-dd-btn .tag{display:inline-flex;align-items:center;gap:6px;max-width:60%;height:38px;padding:0 14px;border-radius:999px;background:#E8E1D9;color:var(--ink);font-size:14px;font-weight:500;flex:none;min-width:0}
+.st-dd-btn .tag .v{color:var(--ink);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.st-dd-btn .tag svg{width:15px;height:15px;flex:none}
+.st-dd-btn > svg{display:none}
+.st-dd.open .st-dd-btn{background:transparent;border-color:var(--ink)}
+.st-dd.open .st-dd-btn .tag svg{transform:rotate(180deg)}
+.st-dd-list{border-radius:24px;padding:8px;border:1.5px solid var(--ink);box-shadow:0 14px 34px rgba(0,0,0,.10);background:var(--bg);display:flex;flex-wrap:wrap;gap:6px}
+.st-dd-list li{border-radius:999px;background:#E8E1D9;padding:9px 16px;font-size:14px;gap:8px}
+.st-dd-list li:hover{background:#DDD3C8}
+.st-dd-list li[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.st-dd-list li[aria-selected=true] svg{color:var(--bg)}
+.st-dd-list li svg{display:none}
+.st-dd-list li[aria-selected=true] svg{display:block;opacity:1}
+.st-in{padding:0 20px}
+.st-in:focus{background:transparent;border-color:var(--ink);box-shadow:0 0 0 3px rgba(29,29,31,.08)}
+textarea.st-in{border-radius:26px;padding:14px 20px;height:auto}
+.st-btn{background:var(--ink)}
+textarea.st-in{resize:none}

@@ -129,7 +129,7 @@
       <p class="st-intro">${esc(B.intro[L])}</p>
       <form class="st-form" novalidate>
         <div class="st-grid2">
-        ${B.questions.map(q=>`<fieldset class="st-f-${q.key}" data-key="${q.key}" data-multi="${q.multi?1:0}"><div class="st-dd"><button type="button" class="st-dd-btn" aria-haspopup="listbox" aria-expanded="false"><span class="txt"><span class="ql">${esc(q.label[L])}</span><span class="v"></span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><ul class="st-dd-list" role="listbox"${q.multi?' aria-multiselectable="true"':''}>${q.options.map((o,i)=>`<li role="option" data-i="${i}" aria-selected="false">${esc(o[L])}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></li>`).join('')}</ul></div></fieldset>`).join('')}
+        ${B.questions.map(q=>`<fieldset class="st-f-${q.key}" data-key="${q.key}" data-multi="${q.multi?1:0}"><div class="st-dd"><button type="button" class="st-dd-btn" aria-haspopup="listbox" aria-expanded="false"><span class="ql">${esc(q.label[L])}</span><span class="tag"><span class="v" data-ph="${esc(B.pick[L])}">${esc(B.pick[L])}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button><ul class="st-dd-list" role="listbox"${q.multi?' aria-multiselectable="true"':''}>${q.options.map((o,i)=>`<li role="option" data-i="${i}" aria-selected="false">${esc(o[L])}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></li>`).join('')}</ul></div></fieldset>`).join('')}
           <input class="st-in" name="name" autocomplete="name" required placeholder="${esc(B.name[L])} *" aria-label="${esc(B.name[L])}">
           <input class="st-in" name="contact" autocomplete="email" required placeholder="${esc(B.contact[L])} *" aria-label="${esc(B.contact[L])}">
           <textarea class="st-in st-f-about" name="about" rows="2" placeholder="${esc(B.about[L])}" aria-label="${esc(B.about[L])}"></textarea>
@@ -179,7 +179,7 @@
         lis.forEach(li=>li.onclick=e=>{ e.stopPropagation(); const i=+li.dataset.i; let s=sel[k]||[];
           if(multi) s=s.includes(i)?s.filter(x=>x!==i):[...s,i]; else s=[i];
           sel[k]=s; lis.forEach(x=>x.setAttribute('aria-selected',s.includes(+x.dataset.i)));
-          v.textContent=s.map(j=>q.options[j][L]).join(', '); dd.classList.toggle('has',s.length>0);
+          v.textContent=s.length?s.map(j=>q.options[j][L]).join(', '):v.dataset.ph; dd.classList.toggle('has',s.length>0);
           dd.classList.remove('open'); btn.setAttribute('aria-expanded','false'); });
       });
       if(!window.__stdd){ window.__stdd=1; document.addEventListener('click',()=>document.querySelectorAll('.st-dd.open').forEach(d=>{ d.classList.remove('open'); d.querySelector('.st-dd-btn').setAttribute('aria-expanded','false'); })); }
