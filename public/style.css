@@ -281,3 +281,26 @@ html[dir=rtl] .st-form legend.st-q{float:right}
 .st-form{margin-top:40px}
 .st-chips button.on{background:#4A3B31;border-color:#4A3B31;color:#FEF9F5}
 .st-btn{background:#4A3B31}
+
+/* work with me: soft fields + dropdowns */
+.st-dd{position:relative}
+.st-dd-btn,.st-in{width:100%;box-sizing:border-box;background:#F1ECE6;border:1px solid transparent;border-radius:12px;font:inherit;font-size:15px;color:var(--ink);transition:border-color .2s,background .2s}
+.st-dd-btn{height:52px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:start;cursor:pointer}
+.st-dd-btn .v{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-dd.has .st-dd-btn .v{color:var(--ink)}
+.st-dd-btn svg{width:18px;height:18px;flex:none;transition:transform .25s}
+.st-dd.open .st-dd-btn{border-color:var(--ink);background:#fff}
+.st-dd.open .st-dd-btn svg{transform:rotate(180deg)}
+.st-dd-list{position:absolute;inset-inline:0;top:calc(100% + 6px);z-index:15;list-style:none;margin:0;padding:6px;background:#fff;border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.12),0 2px 6px rgba(0,0,0,.05);opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .18s,transform .18s}
+.st-dd.open .st-dd-list{opacity:1;transform:none;pointer-events:auto}
+.st-dd-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 12px;border-radius:8px;font-size:15px;cursor:pointer}
+.st-dd-list li:hover{background:#F1ECE6}
+.st-dd-list li svg{width:16px;height:16px;opacity:0;color:#4A3B31}
+.st-dd-list li[aria-selected=true]{font-weight:500}
+.st-dd-list li[aria-selected=true] svg{opacity:1}
+.st-in{padding:15px 18px;outline:none;display:block}
+.st-in::placeholder{color:var(--muted)}
+.st-in:focus{border-color:var(--ink);background:#fff}
+textarea.st-in{resize:vertical;margin-top:14px;min-height:110px}
+.st-row{gap:14px}
+.st-form fieldset,.st-sec{margin-bottom:34px}
