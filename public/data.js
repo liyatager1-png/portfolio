@@ -30,7 +30,7 @@ const SITE = {
   // "Work with me" page: questions build a ready message for WhatsApp / email
   brief: {
     title: { en: "Let's work together", he: "בואו נעבוד יחד" },
-    intro: { en: "A few quick questions, and I'll put together a message ready to send.", he: "כמה שאלות קצרות, ותקבלו הודעה מוכנה לשליחה." },
+    intro: { en: "A few quick questions, and I'll get back to you soon.", he: "כמה שאלות קצרות, ואחזור אליכם בהקדם." },
     questions: [
       { key: "what", multi: true, label: { en: "What do you need?", he: "מה צריך?" },
         line: { en: "I need help with", he: "אשמח לעזרה עם" },
@@ -47,12 +47,14 @@ const SITE = {
     ],
     name: { en: "Your name", he: "השם שלך" },
     about: { en: "A few words about the project", he: "כמה מילים על הפרויקט" },
-    preview: { en: "YOUR MESSAGE", he: "ההודעה שלך" },
-    hello: { en: "Hi Liya", he: "היי לייה" },
-    iam: { en: "I'm", he: "אני" },
-    from: { en: "(I found you through your portfolio)", he: "(הגעתי דרך תיק העבודות שלך)" },
-    subject: { en: "New project", he: "פרויקט חדש" },
-    send: { whatsapp: { en: "Send on WhatsApp", he: "שליחה בוואטסאפ" }, mail: { en: "Send by email", he: "שליחה במייל" } }
+    contact: { en: "Phone or email", he: "טלפון או מייל" },
+    submit: { en: "Send", he: "שליחה" },
+    sending: { en: "Sending…", he: "שולח…" },
+    required: { en: "Please add your name and a phone or email.", he: "צריך למלא שם וטלפון או מייל." },
+    error: { en: "Something went wrong. Please try again, or email me directly.", he: "משהו השתבש. אפשר לנסות שוב, או לשלוח לי מייל ישירות." },
+    thanks: { en: "Thank you for reaching out!", he: "תודה על הפנייה!" },
+    thanks2: { en: "Liya will get back to you soon.", he: "לייה תחזור אליך בקרוב." },
+    subject: { en: "New project inquiry", he: "פנייה חדשה מתיק העבודות" }
   },
   cv: "cv.pdf",
   about: {

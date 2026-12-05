@@ -127,21 +127,17 @@
     return `<main class="start">
       <h1 class="st-title">${esc(B.title[L])}</h1>
       <p class="st-intro">${esc(B.intro[L])}</p>
-      <div class="st-grid">
-        <form class="st-form" onsubmit="return false">
-          ${B.questions.map(q=>`<fieldset data-key="${q.key}" data-multi="${q.multi?1:0}"><legend>${esc(q.label[L])}</legend><div class="st-chips">${q.options.map((o,i)=>`<button type="button" data-i="${i}">${esc(o[L])}</button>`).join('')}</div></fieldset>`).join('')}
-          <label class="st-field"><span>${esc(B.name[L])}</span><input name="name" autocomplete="name"></label>
-          <label class="st-field"><span>${esc(B.about[L])}</span><textarea name="about" rows="3"></textarea></label>
-        </form>
-        <aside class="st-preview">
-          <div class="lab">${esc(B.preview[L])}</div>
-          <div class="st-bubble"></div>
-          <div class="st-send">
-            <a class="st-btn wa" target="_blank" rel="noopener">${ICONS.whatsapp}<span>${esc(B.send.whatsapp[L])}</span></a>
-            <a class="st-btn ml" target="_blank" rel="noopener">${ICONS.mail}<span>${esc(B.send.mail[L])}</span></a>
-          </div>
-        </aside>
-      </div>
+      <form class="st-form" novalidate>
+        ${B.questions.map(q=>`<fieldset data-key="${q.key}" data-multi="${q.multi?1:0}"><legend>${esc(q.label[L])}</legend><div class="st-chips">${q.options.map((o,i)=>`<button type="button" data-i="${i}">${esc(o[L])}</button>`).join('')}</div></fieldset>`).join('')}
+        <div class="st-row">
+          <label class="st-field"><span>${esc(B.name[L])} *</span><input name="name" autocomplete="name" required></label>
+          <label class="st-field"><span>${esc(B.contact[L])} *</span><input name="contact" autocomplete="email" required></label>
+        </div>
+        <label class="st-field"><span>${esc(B.about[L])}</span><textarea name="about" rows="3"></textarea></label>
+        <p class="st-msg" role="status"></p>
+        <button class="st-btn" type="submit">${esc(B.submit[L])}</button>
+      </form>
+      <div class="st-thanks" hidden><p class="t1">${esc(B.thanks[L])}</p><p class="t2">${esc(B.thanks2[L])}</p></div>
     </main>`;
   }
 
@@ -175,30 +171,30 @@
     });
     const st=app.querySelector('.start');
     if(st){
-      const L=document.documentElement.lang, B=SITE.brief, sel={};
-      const msg=()=>{
-        const f=st.querySelector('form'), name=f.name.value.trim(), ab=f.about.value.trim(), out=[B.hello[L]+(L==='he'?',':',')];
-        if(name) out.push(B.iam[L]+' '+name+'.');
-        B.questions.forEach(q=>{ const v=(sel[q.key]||[]).map(i=>q.options[i][L]); if(v.length) out.push(q.line[L]+': '+v.join(', ')+'.'); });
-        if(ab) out.push((L==='he'?'קצת על הפרויקט: ':'About the project: ')+ab);
-        out.push(B.from[L]);
-        return out;
-      };
-      const upd=()=>{
-        const lines=msg(), text=lines.join('\n');
-        st.querySelector('.st-bubble').innerHTML=lines.map(l=>`<p>${esc(l)}</p>`).join('');
-        st.querySelector('.wa').href='https://wa.me/'+SITE.whatsapp+'?text='+encodeURIComponent(text);
-        st.querySelector('.ml').href='mailto:'+SITE.email+'?subject='+encodeURIComponent(B.subject[L]+(f2().name.value.trim()?' - '+f2().name.value.trim():''))+'&body='+encodeURIComponent(text);
-      };
-      const f2=()=>st.querySelector('form');
+      const L=document.documentElement.lang, B=SITE.brief, sel={}, f=st.querySelector('form'), msg=st.querySelector('.st-msg'), btn=st.querySelector('.st-btn');
       st.querySelectorAll('fieldset').forEach(fs=>{
         const k=fs.dataset.key, multi=fs.dataset.multi==='1', bs=[...fs.querySelectorAll('button')];
         bs.forEach(b=>b.onclick=()=>{ const i=+b.dataset.i; let s=sel[k]||[];
           if(multi) s=s.includes(i)?s.filter(x=>x!==i):[...s,i]; else s=s[0]===i?[]:[i];
-          sel[k]=s; bs.forEach(x=>x.classList.toggle('on',s.includes(+x.dataset.i))); upd(); });
+          sel[k]=s; bs.forEach(x=>x.classList.toggle('on',s.includes(+x.dataset.i))); });
       });
-      st.querySelectorAll('input,textarea').forEach(x=>x.oninput=upd);
-      upd();
+      f.querySelectorAll('input').forEach(x=>x.addEventListener('input',()=>{ msg.textContent=''; }));
+      f.onsubmit=async e=>{
+        e.preventDefault();
+        const name=f.name.value.trim(), contact=f.contact.value.trim();
+        if(!name||!contact){ msg.textContent=B.required[L]; (name?f.contact:f.name).focus(); return; }
+        const data={ _subject:B.subject.he+' - '+name, _template:'table', _captcha:'false', 'שם':name, 'טלפון / מייל':contact };
+        B.questions.forEach(q=>{ const v=(sel[q.key]||[]).map(i=>q.options[i].he); if(v.length) data[q.label.he.replace('?','')]=v.join(', '); });
+        if(f.about.value.trim()) data['על הפרויקט']=f.about.value.trim();
+        data['שפת האתר']=L==='he'?'עברית':'אנגלית';
+        if(/@/.test(contact)) data._replyto=contact;
+        msg.textContent=''; btn.disabled=true; btn.textContent=B.sending[L];
+        try{
+          const res=await fetch('https://formsubmit.co/ajax/'+SITE.email,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
+          if(!res.ok) throw 0;
+          f.hidden=true; st.querySelector('.st-intro').hidden=true; st.querySelector('.st-thanks').hidden=false; window.scrollTo({top:0,behavior:'smooth'});
+        }catch(_){ msg.textContent=B.error[L]; btn.disabled=false; btn.textContent=B.submit[L]; }
+      };
     }
     app.querySelectorAll('.deck').forEach(dk=>{
       const tabs=[...dk.querySelectorAll('.dk-tabs button')], panes=[...dk.querySelectorAll('.dk-pane')];
