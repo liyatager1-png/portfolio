@@ -40,10 +40,7 @@ const SITE = {
         options: [ { en: "a small business", he: "עסק קטן" }, { en: "a startup", he: "סטארטאפ" }, { en: "an event", he: "אירוע" }, { en: "a personal project", he: "פרויקט אישי" } ] },
       { key: "when", label: { en: "When?", he: "מתי?" },
         line: { en: "Timing", he: "זמנים" },
-        options: [ { en: "as soon as possible", he: "כמה שיותר מהר" }, { en: "within a month", he: "בחודש הקרוב" }, { en: "flexible", he: "גמיש" } ] },
-      { key: "budget", label: { en: "Estimated budget", he: "תקציב משוער" },
-        line: { en: "Budget", he: "תקציב" },
-        options: [ { en: "up to ₪2,000", he: "עד 2,000 ₪" }, { en: "₪2,000–5,000", he: "בין 2,000 ל־5,000 ₪" }, { en: "₪5,000+", he: "5,000 ₪ ומעלה" }, { en: "not sure yet", he: "עוד לא יודעים" } ] }
+        options: [ { en: "as soon as possible", he: "כמה שיותר מהר" }, { en: "within a month", he: "בחודש הקרוב" }, { en: "flexible", he: "גמיש" } ] }
     ],
     name: { en: "Your name", he: "השם שלך" },
     about: { en: "A few words about the project", he: "כמה מילים על הפרויקט" },
