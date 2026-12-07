@@ -132,7 +132,7 @@ const WORKS = [
   {
     id: "sonar",
     cover: "img/cover_sonar4.jpg",
-    card: "img/sonar_card.jpg",
+    card: "img/sonar_hero2.jpg",
     title: { en: "SONAR BAR", he: "סונאר בר" },
     short: { en: "SONAR BAR", he: "סונאר בר" },
     subtitle: { en: "A landing page for an event cocktail bar - desktop and mobile", he: "דף נחיתה לבר קוקטיילים לאירועים - מחשב ומובייל" },
@@ -143,7 +143,7 @@ const WORKS = [
       { k: { en: "STATUS", he: "סטטוס" }, v: { en: "Live", he: "באוויר" } },
       { k: { en: "TOOLS", he: "כלים" }, v: { en: "Claude (AI)", he: "Claude (AI)" } }
     ],
-    hero: "img/sonar_hero.jpg",
+    hero: "img/sonar_hero2.jpg",
     overview: {
       en: "One page for a mobile cocktail bar started by two childhood friends: who they are, what the bar looks like at an event, and a single WhatsApp button that opens a ready-made message. Mobile first, one screen per idea, a light palette that lets the event photos lead.",
       he: "עמוד אחד לבר קוקטיילים נייד של שני חברי ילדות: מי הם, איך הבר נראה באירוע, וכפתור וואטסאפ אחד שפותח הודעה מנוסחת מראש. מובייל תחילה, מסך לכל רעיון, ופלטה בהירה שמשאירה את הבמה לצילומים מהאירועים."
