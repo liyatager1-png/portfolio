@@ -132,7 +132,7 @@ const WORKS = [
   {
     id: "sonar",
     cover: "img/cover_sonar4.jpg",
-    card: "img/sonar_hero.jpg",
+    card: "img/sonar_card.jpg",
     title: { en: "SONAR BAR", he: "סונאר בר" },
     short: { en: "SONAR BAR", he: "סונאר בר" },
     subtitle: { en: "A landing page for an event cocktail bar - desktop and mobile", he: "דף נחיתה לבר קוקטיילים לאירועים - מחשב ומובייל" },
