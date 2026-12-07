@@ -130,6 +130,30 @@ const WORKS = [
     ]
   },
   {
+    id: "sonar",
+    cover: "img/cover_sonar.jpg",
+    card: "img/sonar_hero.jpg",
+    title: { en: "SONAR BAR", he: "סונאר בר" },
+    short: { en: "SONAR BAR", he: "סונאר בר" },
+    subtitle: { en: "A landing page for an event cocktail bar - desktop and mobile", he: "דף נחיתה לבר קוקטיילים לאירועים - מחשב ומובייל" },
+    meta: [
+      { k: { en: "CLIENT", he: "לקוח" }, v: { en: "Sonar Bar, mobile cocktail bar", he: "סונאר בר, בר קוקטיילים נייד" } },
+      { k: { en: "ROLE", he: "תפקיד" }, v: { en: "UX/UI, design, build", he: "UX/UI, עיצוב, בנייה" } },
+      { k: { en: "FORMAT", he: "פורמט" }, v: { en: "Responsive landing page", he: "דף נחיתה רספונסיבי" } },
+      { k: { en: "STATUS", he: "סטטוס" }, v: { en: "Live", he: "באוויר" } },
+      { k: { en: "TOOLS", he: "כלים" }, v: { en: "Claude (AI)", he: "Claude (AI)" } }
+    ],
+    hero: "img/sonar_hero.jpg",
+    overview: {
+      en: "One page for a mobile cocktail bar started by two childhood friends: who they are, what the bar looks like at an event, and a single WhatsApp button that opens a ready-made message. Mobile first, one screen per idea, a light palette that lets the event photos lead.",
+      he: "עמוד אחד לבר קוקטיילים נייד של שני חברי ילדות: מי הם, איך הבר נראה באירוע, וכפתור וואטסאפ אחד שפותח הודעה מנוסחת מראש. מובייל תחילה, מסך לכל רעיון, ופלטה בהירה שמשאירה את הבמה לצילומים מהאירועים."
+    },
+    overviewLink: { url: "https://sonarbar.pages.dev", text: { en: "VISIT THE WEBSITE ↗", he: "לאתר ↗" } },
+    blocks: [
+      { type: "loop", src: "video/sonar_reel.mp4", srcWide: "video/sonar_reel_wide.mp4", width: "full" }
+    ]
+  },
+  {
     id: "barre",
     cover: "img/cover_barre.jpg",
     card: "img/cover_barre.jpg",
