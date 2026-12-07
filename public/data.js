@@ -131,7 +131,7 @@ const WORKS = [
   },
   {
     id: "sonar",
-    cover: "img/cover_sonar3.jpg",
+    cover: "img/cover_sonar4.jpg",
     card: "img/sonar_hero.jpg",
     title: { en: "SONAR BAR", he: "סונאר בר" },
     short: { en: "SONAR BAR", he: "סונאר בר" },
