@@ -193,13 +193,14 @@
         if(f.about.value.trim()) data['על הפרויקט']=f.about.value.trim();
         data['שפת האתר']=L==='he'?'עברית':'אנגלית';
         if(/@/.test(contact)) data._replyto=contact;
+        data._next=location.origin+'/'+L+'/start?sent=1';
         msg.textContent=''; btn.disabled=true; btn.textContent=B.sending[L];
-        try{
-          const res=await fetch('https://formsubmit.co/ajax/'+SITE.email,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
-          if(!res.ok) throw 0;
-          f.hidden=true; st.querySelector('.st-intro').hidden=true; st.querySelector('.st-thanks').hidden=false; window.scrollTo({top:0,behavior:'smooth'});
-        }catch(_){ msg.textContent=B.error[L]; btn.disabled=false; btn.textContent=B.submit[L]; }
+        // classic form POST (most reliable on every browser); FormSubmit then returns to ?sent=1
+        const pf=document.createElement('form'); pf.method='POST'; pf.action='https://formsubmit.co/'+SITE.email; pf.acceptCharset='UTF-8'; pf.style.display='none';
+        Object.entries(data).forEach(([k,v])=>{ const i=document.createElement('input'); i.type='hidden'; i.name=k; i.value=v; pf.appendChild(i); });
+        document.body.appendChild(pf); pf.submit();
       };
+      if(new URLSearchParams(location.search).get('sent')==='1'){ f.hidden=true; st.querySelector('.st-intro').hidden=true; st.querySelector('.st-thanks').hidden=false; }
     }
     app.querySelectorAll('.deck').forEach(dk=>{
       const tabs=[...dk.querySelectorAll('.dk-tabs button')], panes=[...dk.querySelectorAll('.dk-pane')];
