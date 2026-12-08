@@ -374,3 +374,4 @@ textarea.st-in{resize:none}
 .st-dd-list li[aria-selected=true]{background:#E8E1D9;color:var(--ink)}
 .st-dd-list li[aria-selected=true] svg{display:block;color:var(--ink)}
 .st-grid2{grid-template-columns:1fr}
+.st-msg a{color:var(--ink);text-decoration:underline;font-weight:500}

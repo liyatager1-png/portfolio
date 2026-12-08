@@ -24,6 +24,7 @@
 const SITE = {
   name: { en: "LIYA TAGER", he: "לייה תגר" },
   email: "liyatager1@gmail.com",
+  web3formsKey: "", // access key from web3forms.com (sends form inquiries to the email above)
   whatsapp: "972546500170",
   instagram: "visualiya_",
   linkedin: "liyatager",
@@ -52,6 +53,9 @@ const SITE = {
     sending: { en: "Sending…", he: "שולח…" },
     required: { en: "Please add your name and a phone or email.", he: "צריך למלא שם וטלפון או מייל." },
     error: { en: "Something went wrong. Please try again, or email me directly.", he: "משהו השתבש. אפשר לנסות שוב, או לשלוח לי מייל ישירות." },
+    fallback: { en: "Sending didn't go through right now. You can send the same message:", he: "השליחה לא עברה כרגע. אפשר לשלוח את אותה הודעה:" },
+    viaMail: { en: "by email", he: "במייל" },
+    viaWa: { en: "on WhatsApp", he: "בוואטסאפ" },
     thanks: { en: "Thank you for reaching out!", he: "תודה על הפנייה!" },
     thanks2: { en: "Liya will get back to you soon.", he: "לייה תחזור אליך בקרוב." },
     subject: { en: "New project inquiry", he: "פנייה חדשה מתיק העבודות" }

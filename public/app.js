@@ -193,12 +193,18 @@
         if(f.about.value.trim()) data['על הפרויקט']=f.about.value.trim();
         data['שפת האתר']=L==='he'?'עברית':'אנגלית';
         if(/@/.test(contact)) data._replyto=contact;
-        data._next=location.origin+'/'+L+'/start?sent=1';
         msg.textContent=''; btn.disabled=true; btn.textContent=B.sending[L];
-        // classic form POST (most reliable on every browser); FormSubmit then returns to ?sent=1
-        const pf=document.createElement('form'); pf.method='POST'; pf.action='https://formsubmit.co/'+SITE.email; pf.acceptCharset='UTF-8'; pf.style.display='none';
-        Object.entries(data).forEach(([k,v])=>{ const i=document.createElement('input'); i.type='hidden'; i.name=k; i.value=v; pf.appendChild(i); });
-        document.body.appendChild(pf); pf.submit();
+        const done=()=>{ f.hidden=true; st.querySelector('.st-intro').hidden=true; st.querySelector('.st-thanks').hidden=false; window.scrollTo({top:0,behavior:'smooth'}); };
+        const text=Object.entries(data).filter(([k])=>k[0]!=='_').map(([k,v])=>k+': '+v).join('\n');
+        const post=async(url,body)=>{ const c=new AbortController(), t=setTimeout(()=>c.abort(),10000);
+          try{ const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body),signal:c.signal}); const j=await r.json().catch(()=>({})); return r.ok && String(j.success)!=='false'; } catch(_){ return false; } finally{ clearTimeout(t); } };
+        let ok=false;
+        if(SITE.web3formsKey) ok=await post('https://api.web3forms.com/submit',{access_key:SITE.web3formsKey,subject:data._subject,from_name:name,replyto:data._replyto||'',message:text});
+        if(!ok) ok=await post('https://formsubmit.co/ajax/'+SITE.email,data);
+        if(ok){ done(); return; }
+        // service down: offer ready-made message by email / WhatsApp so no inquiry is lost
+        btn.disabled=false; btn.textContent=B.submit[L];
+        msg.innerHTML=esc(B.fallback[L])+` <a href="mailto:${SITE.email}?subject=${encodeURIComponent(data._subject)}&body=${encodeURIComponent(text)}">${esc(B.viaMail[L])}</a> · <a target="_blank" rel="noopener" href="https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}">${esc(B.viaWa[L])}</a>`;
       };
       if(new URLSearchParams(location.search).get('sent')==='1'){ f.hidden=true; st.querySelector('.st-intro').hidden=true; st.querySelector('.st-thanks').hidden=false; }
     }
