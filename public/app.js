@@ -26,7 +26,7 @@
     const other = r.lang==='en'?'he':'en';
     const here = r.page==='home'?link(other,'home'):link(other,r.page,r.id);
     return `<header class="hdr"><div class="hdr-row">
-      <div class="hdr-side"><a class="pill ${r.page==='about'?'hidden':''}" href="${link(r.lang,'about')}">${UI.about[r.lang]}</a><a class="pill talk ${r.page==='start'?'hidden':''}" href="${link(r.lang,'start')}">${UI.talk[r.lang]}</a></div>
+      <div class="hdr-side"><a class="pill ${r.page==='about'?'hidden':''}" href="${link(r.lang,'about')}">${UI.about[r.lang]}</a></div>
       <a class="hdr-name" href="${link(r.lang,'home')}">${SITE.name[r.lang]}</a>
       <div class="hdr-side end"><div class="lang ${r.lang}" dir="ltr" data-to="${here}"><span class="knob"></span>
         <a class="${r.lang==='en'?'on':''}" href="${here}">EN</a>
@@ -44,7 +44,7 @@
     const cards = WORKS.map((w,i)=>`<a class="card ${w.cardFit==='contain'?'contain':''}" href="${link(L,'work',w.id)}"><img src="${w.card}" alt="" loading="${i<2?'eager':'lazy'}" style="${w.cardPos?'object-position:'+w.cardPos:''}"><span>${esc(w.short[L])}</span></a>`).join('');
     return `<main>
       <div class="strip-wrap"><div class="sel-head">${L==='he'?'עבודות נבחרות':'Selected Works'}<sup>(${WORKS.length})</sup></div><div class="grid-home">${strip}</div></div>
-      <div class="home-mobile"><div class="cards">${cards}</div><a class="talk-big" href="${link(L,'start')}">${SITE.brief.title[L]} ${L==='he'?'←':'→'}</a><a class="about-big" href="${link(L,'about')}">${UI.about[L]}</a></div>
+      <div class="home-mobile"><div class="cards">${cards}</div><a class="about-big" href="${link(L,'about')}">${UI.about[L]}</a></div>
     </main>`;
   }
 
@@ -101,7 +101,7 @@
       <section class="row"><div class="lab">${UI.overview[L]}</div><div class="body"><p class="ov-text">${esc(w.overview[L])}</p>${ovLink}</div></section>
       <div class="blocks">${w.blocks.map(b=>block(b,L)).join('')}</div>
       <div class="end-back">${backLink(L)}</div>
-      <div class="home-mobile"><a class="talk-big" href="${link(L,'start')}">${SITE.brief.title[L]} ${L==='he'?'←':'→'}</a><a class="about-big" href="${link(L,'about')}">${UI.about[L]}</a></div>
+      <div class="home-mobile"><a class="about-big" href="${link(L,'about')}">${UI.about[L]}</a></div>
     </main>`;
   }
 
@@ -117,7 +117,7 @@
       <div class="ab-cols">
         <div><h4>${UI.education[L]}</h4><p>${esc(A.education[L])}</p></div>
         <div><h4>${UI.skills[L]}</h4><p class="chips">${A.skills[L].split(/\n| · /).map((x,i,arr)=>`<span>${esc(x)}${i<arr.length-1?'&nbsp;·':''}</span>`).join(' ')}</p></div>
-        <div><h4>${UI.contact[L]}</h4><div class="contact">${c.map(([k,u])=>`<a href="${u}" target="_blank" rel="noopener" aria-label="${k}">${ICONS[k]}</a>`).join('')}</div><a class="ab-talk" href="${link(L,'start')}">${SITE.brief.title[L]} ${L==='he'?'←':'→'}</a></div>
+        <div><h4>${UI.contact[L]}</h4><div class="contact">${c.map(([k,u])=>`<a href="${u}" target="_blank" rel="noopener" aria-label="${k}">${ICONS[k]}</a>`).join('')}</div></div>
       </div>
     </main>`;
   }
