@@ -375,3 +375,6 @@ textarea.st-in{resize:none}
 .st-dd-list li[aria-selected=true] svg{display:block;color:var(--ink)}
 .st-grid2{grid-template-columns:1fr}
 .st-msg a{color:var(--ink);text-decoration:underline;font-weight:500}
+/* site link: stand-out pill button */
+.ov-link{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:12px 22px;border-radius:999px;background:#4A3B31;color:#FEF9F5;font-size:14px;letter-spacing:.04em;text-decoration:none;transition:transform .2s,opacity .2s;box-shadow:0 6px 16px rgba(74,59,49,.18)}
+.ov-link:hover{transform:translateY(-1px);opacity:.92}
