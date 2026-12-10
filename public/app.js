@@ -91,7 +91,7 @@
     else if(w.heroPair) hero=`<div class="p-hero pair">${w.heroPair.map(s=>`<img src="${s}" alt="">`).join('')}</div>`;
     else hero=`<div class="p-hero"><img src="${w.hero}" alt="${esc(w.title[L])}"></div>`;
     const meta = w.meta.map(m=>`<div><dt>${esc(m.k[L])}</dt><dd>${esc(m.v[L])}</dd></div>`).join('');
-    const ovLink = w.overviewLink?`<a class="ov-link" href="${w.overviewLink.url}" target="_blank" rel="noopener">${esc(w.overviewLink.text[L])}</a>`:'';
+    const ovLink = w.overviewLink?`<a class="ov-link" style="${w.overviewLink.color?'--lc:'+w.overviewLink.color:''}" href="${w.overviewLink.url}" target="_blank" rel="noopener">${esc(w.overviewLink.text[L])}</a>`:'';
     return `<main class="proj">
       ${backLink(L)}
       <h1 class="p-title">${esc(w.title[L])}</h1>

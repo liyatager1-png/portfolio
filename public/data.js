@@ -126,7 +126,7 @@ const WORKS = [
       en: "A new website for a dance studio in its 22nd year: all the tracks, a schedule by hall and track, a registration form and a page for the Speak Through Body kit - built for parents on their phones.",
       he: "אתר חדש לסטודיו למחול בשנת הפעילות ה-22: כל המסלולים, מערכת שעות לפי אולם ומסלול, טופס הרשמה ועמוד לערכת שפת הגוף - בנוי להורים שגולשים מהטלפון."
     },
-    overviewLink: { url: "https://kerenorstudio.co.il", text: { en: "VISIT THE WEBSITE ↗", he: "לאתר ↗" } },
+    overviewLink: { color: "#6E2C39", url: "https://kerenorstudio.co.il", text: { en: "VISIT THE WEBSITE ↗", he: "לאתר ↗" } },
     blocks: [
       { type: "loop", src: "video/keren_reel.mp4", srcWide: "video/keren_reel_wide.mp4", width: "full" },
       { type: "image", src: "img/keren_desktop2.jpg", width: "full" },
@@ -152,7 +152,7 @@ const WORKS = [
       en: "One page for a traveling cocktail bar that comes to your event, started by two childhood friends: who they are, what the bar looks like at an event, and a single WhatsApp button that opens a ready-made message. Mobile first, one screen per idea, a light palette that lets the event photos lead.",
       he: "עמוד אחד לבר קוקטיילים נייד של שני חברי ילדות: מי הם, איך הבר נראה באירוע, וכפתור וואטסאפ אחד שפותח הודעה מנוסחת מראש. מובייל תחילה, מסך לכל רעיון, ופלטה בהירה שמשאירה את הבמה לצילומים מהאירועים."
     },
-    overviewLink: { url: "https://sonarbar.pages.dev", text: { en: "VISIT THE WEBSITE ↗", he: "לאתר ↗" } },
+    overviewLink: { color: "#5A3520", url: "https://sonarbar.pages.dev", text: { en: "VISIT THE WEBSITE ↗", he: "לאתר ↗" } },
     blocks: [
       { type: "loop", src: "video/sonar_reel.mp4", srcWide: "video/sonar_reel_wide.mp4", width: "full" }
     ]
@@ -301,7 +301,7 @@ const WORKS = [
       en: "A Figma file that turns any logo into print-ready branded stickers - no design skills needed.",
       he: "קובץ פיגמה שהופך כל לוגו למדבקות ממותגות מוכנות להדפסה - בלי ידע בעיצוב."
     },
-    overviewLink: { url: "https://www.figma.com/community/file/1655371542657209922/branding-stickers-asset", text: { en: "VIEW ON FIGMA COMMUNITY ↗", he: "לקובץ ב-Figma Community ↗" } },
+    overviewLink: { color: "#5E6470", url: "https://www.figma.com/community/file/1655371542657209922/branding-stickers-asset", text: { en: "VIEW ON FIGMA COMMUNITY ↗", he: "לקובץ ב-Figma Community ↗" } },
     blocks: [
       { type: "image", src: "img/sticker_community.jpg", width: "content", link: "https://www.figma.com/community/file/1655371542657209922/branding-stickers-asset", framed: true, tight: true },
       { type: "image", src: "img/sticker_steps.jpg", width: "content", tight: true }
@@ -349,7 +349,7 @@ const WORKS = [
       en: "A small book about the drives with my dad every morning - each page a simple composition of shapes and one short line.",
       he: "ספרון קטן על הנסיעות עם אבא שלי בכל בוקר - בכל עמוד קומפוזיציה פשוטה של צורות ושורה אחת קצרה."
     },
-    overviewLink: { url: "https://youtu.be/MHhSXckNgbc", text: { en: "WATCH THE VIDEO ↗", he: "לצפייה בסרטון ↗" } },
+    overviewLink: { color: "#7F8A7E", url: "https://youtu.be/MHhSXckNgbc", text: { en: "WATCH THE VIDEO ↗", he: "לצפייה בסרטון ↗" } },
     blocks: [
       { type: "book", pages: ["img/aba/p01.jpg", "img/aba/p02.jpg", "img/aba/p03.jpg", "img/aba/p04.jpg", "img/aba/p05.jpg", "img/aba/p06.jpg", "img/aba/p07.jpg", "img/aba/p08.jpg", "img/aba/p09.jpg", "img/aba/p10.jpg", "img/aba/p11.jpg"], label: { en: "FLIP THROUGH THE BOOK", he: "דפדפו בספרון" } }
     ]
@@ -415,7 +415,7 @@ const WORKS = [
       en: "A Müller-Brockmann musica viva poster, rebuilt as a physical model with real depth and shadow.",
       he: "פוסטר musica viva של מילר-ברוקמן, שנבנה מחדש כמודל פיזי עם עומק וצל אמיתיים."
     },
-    overviewLink: { url: "https://youtu.be/aLfJ-9IhDkM", text: { en: "WATCH THE VIDEO ↗", he: "לצפייה בסרטון ↗" } },
+    overviewLink: { color: "#7D675A", url: "https://youtu.be/aLfJ-9IhDkM", text: { en: "WATCH THE VIDEO ↗", he: "לצפייה בסרטון ↗" } },
     blocks: [
       { type: "image", src: "img/poster3d_process.jpg", width: "content" }
     ]
