@@ -90,7 +90,7 @@ const WORKS = [
     meta: [
       { k: { en: "TYPE", he: "סוג" }, v: { en: "Personal project, iOS app", he: "פרויקט אישי, אפליקציית iOS" } },
       { k: { en: "ROLE", he: "תפקיד" }, v: { en: "Product, UX/UI, direction", he: "מוצר, UX/UI, הכוונה" } },
-      { k: { en: "STATUS", he: "סטטוס" }, v: { en: "Built - App Store review pending", he: "בנויה - ממתינה לאישור App Store" } },
+      { k: { en: "STATUS", he: "סטטוס" }, v: { en: "Live on the App Store", he: "זמינה ב־App Store" } },
       { k: { en: "TOOLS", he: "כלים" }, v: { en: "Claude, Xcode, Supabase", he: "Claude, Xcode, Supabase" } }
     ],
     hero: "img/echo_hero.jpg",
