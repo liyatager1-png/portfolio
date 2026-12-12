@@ -102,6 +102,7 @@ const WORKS = [
     blocks: [
       { type: "text", label: { en: "(02) THE RINGS", he: "(02) הטבעות" },
         text: { en: "Every daily goal is a ring, with a timeline to the finish line. Log a meal in one tap, or with a photo.", he: "כל יעד יומי הוא טבעת, עם ציר זמן עד קו הסיום. תיעוד ארוחה בלחיצה אחת, או בצילום." } },
+      { type: "image", src: "img/echo_three_ways.jpg", width: "full" },
       { type: "image", src: "img/echo_icon.jpg", width: "content" },
       { type: "text", label: { en: "(03) PROCESS", he: "(03) התהליך" },
         text: { en: "I designed and built the app myself, together with Claude (AI).", he: "עיצבתי ובניתי את האפליקציה בעצמי, יחד עם Claude (AI)." } },
