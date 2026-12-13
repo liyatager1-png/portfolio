@@ -80,6 +80,7 @@
       ? `<div class="${cls} loop wide"><video src="${b.srcWide}" autoplay muted loop playsinline preload="metadata"></video></div>`
       : `<div class="${cls} loop"><video src="${b.src}" autoplay muted loop playsinline preload="metadata"></video></div>`; }
     if(b.type==='loop') return `<div class="${cls} loop ${b.wide?'wide':''}"><video src="${b.src}" autoplay muted loop playsinline preload="metadata"></video></div>`;
+    if(b.type==='films') return `<div class="${cls} films">${b.items.map(f=>`<div class="film" data-src="${f.src}"><img src="${f.poster}" alt=""><span class="play"></span><span class="fl">${esc(f.label[L])}</span></div>`).join('')}</div>`;
     if(b.type==='film') return `<div class="${cls}"><div class="film" data-src="${b.src}"><img src="${b.poster}" alt=""><span class="play"></span><span class="fl">${esc(b.label[L])}</span></div></div>`;
     return '';
   }
