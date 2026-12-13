@@ -104,7 +104,10 @@ const WORKS = [
         text: { en: "Every daily goal is a ring, with a timeline to the finish line. Log a meal in one tap, or with a photo.", he: "כל יעד יומי הוא טבעת, עם ציר זמן עד קו הסיום. תיעוד ארוחה בלחיצה אחת, או בצילום." } },
       { type: "image", src: "img/echo_three_ways.jpg", width: "full" },
       { type: "image", src: "img/echo_icon.jpg", width: "content" },
-      { type: "text", label: { en: "(03) PROCESS", he: "(03) התהליך" },
+      { type: "text", label: { en: "(03) BRAND", he: "(03) מיתוג" },
+        text: { en: "A brand reel: the Echo mark, kept still in one place, across photos and colors. Original score.", he: "סרטון מיתוג: הלוגו של Echo נשאר קבוע במקום אחד, על פני תמונות וצבעים. מוזיקה מקורית." } },
+      { type: "film", src: "video/echo_brand.mp4", poster: "img/echo_brand_poster.jpg", label: { en: "WATCH THE BRAND REEL (SOUND ON)", he: "צפייה בסרטון המיתוג (עם סאונד)" } },
+      { type: "text", label: { en: "(04) PROCESS", he: "(04) התהליך" },
         text: { en: "I designed and built the app myself, together with Claude (AI).", he: "עיצבתי ובניתי את האפליקציה בעצמי, יחד עם Claude (AI)." } },
       { type: "film", src: "video/echo_final.mp4", poster: "img/echo_hero.jpg", label: { en: "WATCH THE VIDEO (SOUND ON)", he: "צפייה בסרטון (עם סאונד)" } }
     ]
