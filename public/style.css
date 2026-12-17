@@ -442,3 +442,8 @@ textarea.st-in{resize:none}
 .legend sup{font-size:9px;opacity:.6}
 .home-mobile .legend{gap:6px}
 .home-mobile .legend button{padding:7px 12px;font-size:12px}
+
+/* 2026-12-18: filter keeps layout */
+.item{transition:width .5s cubic-bezier(.4,0,.2,1),opacity .3s}
+.item.dim{opacity:.12}
+.card.dim{display:none}
