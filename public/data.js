@@ -73,8 +73,8 @@ const SITE = {
       he: "B.Des תקשורת חזותית, שנקר\nמסלול: מוצרים דיגיטליים UX/UI"
     },
     skills: {
-      en: "UX research · UI design · Prototyping · Design systems · Branding · Typography\nFigma · Adobe CC",
-      he: "מחקר UX · עיצוב UI · פרוטוטייפים · מערכות עיצוב · מיתוג · טיפוגרפיה\nFigma · Adobe CC"
+      en: "UX research · UI design · Prototyping · Design systems\nBranding · Typography · Figma · Adobe CC",
+      he: "מחקר UX · עיצוב UI · פרוטוטייפים · מערכות עיצוב\nמיתוג · טיפוגרפיה · Figma · Adobe CC"
     }
   }
 };
