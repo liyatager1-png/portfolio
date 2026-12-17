@@ -391,7 +391,8 @@ const WORKS = [
     },
     overviewLink: { color: "#7F8A7E", url: "https://youtu.be/MHhSXckNgbc", text: { en: "WATCH THE VIDEO ↗", he: "לצפייה בסרטון ↗" } },
     blocks: [
-      { type: "book", pages: ["img/aba/p01.jpg", "img/aba/p02.jpg", "img/aba/p03.jpg", "img/aba/p04.jpg", "img/aba/p05.jpg", "img/aba/p06.jpg", "img/aba/p07.jpg", "img/aba/p08.jpg", "img/aba/p09.jpg", "img/aba/p10.jpg", "img/aba/p11.jpg"], label: { en: "FLIP THROUGH THE BOOK", he: "דפדפו בספרון" } }
+      { type: "book", pages: ["img/aba/p01.jpg", "img/aba/p02.jpg", "img/aba/p03.jpg", "img/aba/p04.jpg", "img/aba/p05.jpg", "img/aba/p06.jpg", "img/aba/p07.jpg", "img/aba/p08.jpg", "img/aba/p09.jpg", "img/aba/p10.jpg", "img/aba/p11.jpg"], label: { en: "FLIP THROUGH THE BOOK", he: "דפדפו בספרון" } },
+      { type: "pair", width: "full", items: ["img/aba_mock1.jpg", "img/aba_mock2.jpg"] }
     ]
   },
   {
