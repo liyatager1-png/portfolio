@@ -448,3 +448,4 @@ textarea.st-in{resize:none}
 .item.dim{opacity:.12}
 .card{transition:opacity .3s}
 .card.dim{opacity:.18;order:1}
+.home-mobile .legend button{flex:1 1 auto;text-align:center;padding:9px 10px}
