@@ -54,6 +54,16 @@
     const cls = ['blk', b.width==='full'?'full':'', b.width==='half'?'half':'', b.tight?'tight':'', b.framed?'framed':''].join(' ');
     if(b.type==='image'){ const img=`<img src="${b.src}" alt="" loading="lazy">`; return `<div class="${cls}">${b.link?`<a href="${b.link}" target="_blank" rel="noopener">${img}</a>`:img}</div>`; }
     if(b.type==='pair') return `<div class="${cls} pair ${b.ratio==='natural'?'natural':''}">${b.items.map(s=>`<img src="${s}" alt="" loading="lazy">`).join('')}</div>`;
+    if(b.type==='research'){ const t=b.t, g=k=>esc(t[k][L]);
+      const nums=t.nums.map(n=>`<div class="rs-tile"><b style="color:${n.c}">${n.v}</b><span>${esc(n.l[L])}</span></div>`).join('');
+      const fun=t.fun.map(f=>`<div class="rs-row"><span class="rs-lab">${esc(f.l[L])}</span><span class="rs-track"><span class="rs-bar" style="width:${(f.v/t.fun[0].v*100).toFixed(1)}%;background:${f.c}"></span></span><span class="rs-n" style="color:${f.c}">${f.v}</span></div>`).join('');
+      const dec=t.dec.map(d=>`<div class="rs-dec"><i style="background:${d.c}"></i><div><b>${esc(d.h[L])}</b><span>${esc(d.s[L])}</span></div></div>`).join('');
+      return `<div class="${cls} full rs">${b.label?`<div class="lab">${esc(b.label[L])}</div>`:''}<div class="rs-box"><div class="rs-hd"><div class="rs-eye">${g('eye')}</div><h3>${g('title')}</h3></div>
+        <div class="rs-card rs-prob"><h4>${g('probH')}</h4><p>${g('probP')}</p></div>
+        <div class="rs-nums">${nums}</div>
+        <div class="rs-card rs-fun"><h4>${g('funH')}</h4>${fun}</div>
+        <div class="rs-card rs-decs"><h4>${g('decH')}</h4>${dec}</div>
+        <div class="rs-card rs-chg"><h4>${g('chgH')}</h4><p>${g('chgP')}</p><p class="rs-next">${g('next')}</p></div></div></div>`; }
     if(b.type==='text') return `<div class="${cls}">${b.label?`<div class="lab">${esc(b.label[L])}</div>`:''}<p class="txt">${esc(b.text[L])}</p></div>`;
     if(b.type==='row') return `<div class="${cls} row-imgs">${b.items.map(([src,r])=>`<img src="${typeof src==='object'?src[L]:src}" alt="" loading="lazy" style="flex:${r} 1 0;aspect-ratio:${r}">`).join('')}</div>`;
     if(b.type==='deck') return `<div class="blk full deck">

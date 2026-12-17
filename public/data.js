@@ -107,7 +107,31 @@ const WORKS = [
         text: { en: "A brand reel: the Echo mark, kept still in one place, across photos and colors. Original score.", he: "סרטון מיתוג: הלוגו של Echo נשאר קבוע במקום אחד, על פני תמונות וצבעים. מוזיקה מקורית." } },
       { type: "text", label: { en: "(04) USER RESEARCH", he: "(04) מחקר משתמשים" },
         text: { en: "I checked how the first 54 users really used Echo. 44% never entered any data, so the problem wasn't the rings - it was the first day. That led to a first-run tour with a demo day that fills up.", he: "בדקתי איך 54 המשתמשים הראשונים השתמשו ב־Echo בפועל. 44% לא הזינו נתונים בכלל, כלומר הבעיה לא הייתה הטבעות אלא היום הראשון. בעקבות זה בניתי הדרכה בכניסה הראשונה, עם יום לדוגמה שמתמלא." } },
-      { type: "row", items: [[{ en: "img/echo_research_en.jpg", he: "img/echo_research_he.jpg" }, 0.461], ["img/echo_tour.jpg", 0.923]] },
+      { type: "research", t: {
+        eye: { en: "Echo Rings · User research", he: "מחקר משתמשים · Echo Rings" },
+        title: { en: "The first day is the problem", he: "הבעיה היא היום הראשון" },
+        probH: { en: "A cut is not a lifestyle", he: "חיטוב הוא לא אורח חיים" },
+        probP: { en: "Health apps never end. A cut has an end date.", he: "אפליקציות בריאות לא נגמרות. לחיטוב יש תאריך סיום." },
+        nums: [
+          { v: "54", c: "#EAE7A5", l: { en: "signed-in users, week 1", he: "משתמשים בשבוע הראשון" } },
+          { v: "44%", c: "#E8907A", l: { en: "never entered any data", he: "לא הזינו נתונים" } },
+          { v: "68%", c: "#C9DBBA", l: { en: "entered data across the day", he: "הזינו נתונים לאורך היום" } },
+          { v: "151:85", c: "#B3CACE", l: { en: "AI estimates, text vs photo", he: "הערכות AI, טקסט מול תמונה" } } ],
+        funH: { en: "Where people drop off", he: "איפה אנשים פורשים" },
+        fun: [
+          { v: 54, c: "#EAE7A5", l: { en: "Signed up", he: "נרשמו" } },
+          { v: 30, c: "#C9DBBA", l: { en: "Entered data", he: "הזינו נתונים" } },
+          { v: 16, c: "#B3CACE", l: { en: "2+ days", he: "יומיים ומעלה" } },
+          { v: 9, c: "#7E96D1", l: { en: "4+ days", he: "4 ימים ומעלה" } } ],
+        decH: { en: "Design decisions", he: "החלטות עיצוב" },
+        dec: [
+          { c: "#EAE7A5", h: { en: "Rings, not numbers", he: "טבעות במקום מספרים" }, s: { en: "Progress shows even when the scale doesn't move", he: "רואים התקדמות גם כשהמשקל לא זז" } },
+          { c: "#C9DBBA", h: { en: "Calm colours", he: "צבעים רגועים" }, s: { en: "An off day doesn't look like failure", he: "יום פחות טוב לא נראה כמו כישלון" } },
+          { c: "#B3CACE", h: { en: "One-tap logging", he: "רישום בלחיצה אחת" }, s: { en: "Logging a meal takes seconds", he: "רישום ארוחה לוקח שניות" } } ],
+        chgH: { en: "What I changed", he: "מה שיניתי" },
+        chgP: { en: "A first-run tour with a demo day that fills from 9:00 to 21:00.", he: "הדרכה בכניסה הראשונה, עם יום לדוגמה שמתמלא מ־9:00 עד 21:00." },
+        next: { en: "Next: measure the same funnel after v1.0.6", he: "הצעד הבא: למדוד שוב אחרי גרסה 1.0.6" } } },
+      { type: "image", src: "img/echo_tour.jpg", width: "content" },
       { type: "text", label: { en: "(05) PROCESS", he: "(05) התהליך" },
         text: { en: "I designed and built the app myself, together with Claude (AI).", he: "עיצבתי ובניתי את האפליקציה בעצמי, יחד עם Claude (AI)." } },
       { type: "films", items: [
