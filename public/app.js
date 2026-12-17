@@ -42,11 +42,13 @@
     const COLS=8, rows=[];
     for(let i=0;i<LIST.length;i+=COLS) rows.push(LIST.slice(i,i+COLS));
     const legend=`<nav class="legend">${[{id:'',en:'All',he:'הכל'},...CATS].map(c=>`<button class="${(homeCat||'')===c.id?'on':''}" data-cat="${c.id}">${esc(c[L])}</button>`).join('')}</nav>`;
+    const curName=homeCat?CATS.find(c=>c.id===homeCat)[L]:(L==='he'?'סינון':'Filter');
+    const legendM=`<nav class="legend lm"><div class="lm-top"><button class="${homeCat?'':'on'}" data-cat="">${L==='he'?'הכל':'All'}</button><button class="lm-tg ${homeCat?'sel':''}" type="button"><span>${esc(curName)}</span><i></i></button></div><div class="lm-opts">${CATS.map(c=>`<button class="${homeCat===c.id?'on':''}" data-cat="${c.id}">${esc(c[L])}</button>`).join('')}</div></nav>`;
     const strip = rows.map((r,ri)=>`<div class="strip" style="--k:${r.length}">${r.map((w,j)=>item(w,ri*COLS+j)).join('')}</div>`).join('');
     const cards = LIST.map((w,i)=>`<a data-cat="${w.cat}" class="card ${w.cardFit==='contain'?'contain':''}" href="${link(L,'work',w.id)}"><img src="${w.card}" alt="" loading="${i<2?'eager':'lazy'}" style="${w.cardPos?'object-position:'+w.cardPos:''}"><span>${esc(w.short[L])}</span></a>`).join('');
     return `<main class="home ${homeCat?'filtered':''}">
       <div class="strip-wrap"><div class="sel-head">${legend}</div><div class="grid-home">${strip}</div></div>
-      <div class="home-mobile">${legend}<div class="cards">${cards}</div><a class="about-big" href="${link(L,'about')}">${UI.about[L]}</a></div>
+      <div class="home-mobile">${legendM}<div class="cards">${cards}</div><a class="about-big" href="${link(L,'about')}">${UI.about[L]}</a></div>
     </main>`;
   }
 
@@ -177,7 +179,8 @@
   function bind(){
     app.querySelectorAll('.p-hero img,.blk img').forEach(im=>{ const go=()=>{ try{ if(im.naturalWidth/im.naturalHeight>=im.clientWidth/im.clientHeight-0.01) return; const N=24,c=document.createElement('canvas'); c.width=c.height=N; const x=c.getContext('2d'); x.drawImage(im,0,0,N,N); const d=x.getImageData(0,0,N,N).data; const px=[]; for(let y=0;y<N;y++) for(const cx of [0,N-1]){ const k=(y*N+cx)*4; px.push([d[k],d[k+1],d[k+2]]); } const m=[0,1,2].map(q=>px.reduce((a,p)=>a+p[q],0)/px.length); const dev=Math.max(...px.map(p=>Math.abs(p[0]-m[0])+Math.abs(p[1]-m[1])+Math.abs(p[2]-m[2]))); if(dev<30){ im.style.objectFit='contain'; im.style.backgroundColor=`rgb(${m.map(Math.round).join(',')})`; } else im.style.objectFit='cover'; }catch(e){} }; im.complete?go():im.addEventListener('load',go,{once:true}); });
     const applyCat=()=>{ const m=app.querySelector('main'); if(!m) return; m.classList.toggle('filtered',!!homeCat); m.querySelectorAll('[data-cat]').forEach(e=>{ if(e.tagName==='BUTTON') e.classList.toggle('on',(e.dataset.cat||'')===homeCat); else e.classList.toggle('dim',!!homeCat&&e.dataset.cat!==homeCat); }); };
-    app.querySelectorAll('.legend button').forEach(b=>b.addEventListener('click',()=>{ homeCat=b.dataset.cat; applyCat(); const c=app.querySelector('.home-mobile .cards'); if(c&&c.offsetParent&&homeCat){ const t=c.getBoundingClientRect().top+window.scrollY-110; if(window.scrollY>t) window.scrollTo({top:t,behavior:'smooth'}); } }));
+    app.querySelectorAll('.lm-tg').forEach(t=>t.addEventListener('click',()=>t.closest('.lm').classList.toggle('open')));
+    app.querySelectorAll('.legend button[data-cat]').forEach(b=>b.addEventListener('click',()=>{ homeCat=b.dataset.cat; applyCat(); const lm=app.querySelector('.lm'); if(lm){ lm.classList.remove('open'); const t=lm.querySelector('.lm-tg'); t.classList.toggle('sel',!!homeCat); t.querySelector('span').textContent=homeCat?CATS.find(c=>c.id===homeCat)[document.documentElement.lang]:(document.documentElement.lang==='he'?'סינון':'Filter'); } const c=app.querySelector('.home-mobile .cards'); if(c&&c.offsetParent&&homeCat){ const t=c.getBoundingClientRect().top+window.scrollY-110; if(window.scrollY>t) window.scrollTo({top:t,behavior:'smooth'}); } }));
     applyCat();
     app.querySelectorAll('.strip').forEach(strip=>{
       {
