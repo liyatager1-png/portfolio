@@ -452,3 +452,7 @@ textarea.st-in{resize:none}
 .home-mobile .legend{gap:6px 5px}
 .home-mobile .legend button{padding:9px 7px;white-space:nowrap}
 .home-mobile .legend button:first-child{flex-basis:100%}
+/* legend color */
+.legend button{border-color:#6E5646;color:#6E5646}
+.legend button:hover{background:rgba(110,86,70,.08)}
+.legend button.on{background:#6E5646;color:#FEF9F5;border-color:#6E5646}
