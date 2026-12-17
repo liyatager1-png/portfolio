@@ -285,7 +285,7 @@ const WORKS = [
     meta: [
       { k: { en: "TYPE", he: "סוג" }, v: { en: "Course project - Emotional Design, 3rd year", he: "פרויקט בקורס עיצוב רגשי, שנה ג׳" } },
       { k: { en: "ROLE", he: "תפקיד" }, v: { en: "Research, UX/UI", he: "מחקר, UX/UI" } },
-      { k: { en: "FORMAT", he: "פורמט" }, v: { en: "Mobile app - warm-up exercise", he: "אפליקציית מובייל - תרגיל חימום" } },
+      { k: { en: "FORMAT", he: "פורמט" }, v: { en: "Mobile website - warm-up exercise", he: "אתר מובייל - תרגיל חימום" } },
       { k: { en: "TOOLS", he: "כלים" }, v: { en: "Figma", he: "Figma" } }
     ],
     hero: "img/cinema_hero.jpg",
