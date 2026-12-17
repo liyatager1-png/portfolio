@@ -275,7 +275,7 @@ const WORKS = [
     ]
   },
   {
-    id: "cinema", cat: "apps",
+    id: "cinema", cat: "web",
     cover: "img/cover_cinema.jpg",
     card: "img/cover_cinema.jpg",
     cardPos: "50% 2%",
