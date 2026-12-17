@@ -55,7 +55,7 @@
     if(b.type==='image'){ const img=`<img src="${b.src}" alt="" loading="lazy">`; return `<div class="${cls}">${b.link?`<a href="${b.link}" target="_blank" rel="noopener">${img}</a>`:img}</div>`; }
     if(b.type==='pair') return `<div class="${cls} pair ${b.ratio==='natural'?'natural':''}">${b.items.map(s=>`<img src="${s}" alt="" loading="lazy">`).join('')}</div>`;
     if(b.type==='text') return `<div class="${cls}">${b.label?`<div class="lab">${esc(b.label[L])}</div>`:''}<p class="txt">${esc(b.text[L])}</p></div>`;
-    if(b.type==='row') return `<div class="${cls} row-imgs">${b.items.map(([src,r])=>`<img src="${src}" alt="" loading="lazy" style="flex:${r} 1 0;aspect-ratio:${r}">`).join('')}</div>`;
+    if(b.type==='row') return `<div class="${cls} row-imgs">${b.items.map(([src,r])=>`<img src="${typeof src==='object'?src[L]:src}" alt="" loading="lazy" style="flex:${r} 1 0;aspect-ratio:${r}">`).join('')}</div>`;
     if(b.type==='deck') return `<div class="blk full deck">
       <div class="dk-tabs">${b.decks.map((d,i)=>`<button class="${i===0?'on':''}" data-i="${i}" style="--dc:${d.color}">${esc(d.name[L].split(' - ')[0])}</button>`).join('')}</div>
       ${b.decks.map((d,i)=>`<div class="dk-pane ${i===0?'on':''}" style="--dc:${d.color}">

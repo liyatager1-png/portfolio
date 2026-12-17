@@ -105,7 +105,10 @@ const WORKS = [
       { type: "image", src: "img/echo_icon.jpg", width: "content" },
       { type: "text", label: { en: "(03) BRAND", he: "(03) מיתוג" },
         text: { en: "A brand reel: the Echo mark, kept still in one place, across photos and colors. Original score.", he: "סרטון מיתוג: הלוגו של Echo נשאר קבוע במקום אחד, על פני תמונות וצבעים. מוזיקה מקורית." } },
-      { type: "text", label: { en: "(04) PROCESS", he: "(04) התהליך" },
+      { type: "text", label: { en: "(04) USER RESEARCH", he: "(04) מחקר משתמשים" },
+        text: { en: "I checked how the first 54 users really used Echo. 44% never entered any data, so the problem wasn't the rings - it was the first day. That led to a first-run tour with a demo day that fills up.", he: "בדקתי איך 54 המשתמשים הראשונים השתמשו ב־Echo בפועל. 44% לא הזינו נתונים בכלל, כלומר הבעיה לא הייתה הטבעות אלא היום הראשון. בעקבות זה בניתי הדרכה בכניסה הראשונה, עם יום לדוגמה שמתמלא." } },
+      { type: "row", items: [[{ en: "img/echo_research_en.jpg", he: "img/echo_research_he.jpg" }, 0.461], ["img/echo_tour.jpg", 0.923]] },
+      { type: "text", label: { en: "(05) PROCESS", he: "(05) התהליך" },
         text: { en: "I designed and built the app myself, together with Claude (AI).", he: "עיצבתי ובניתי את האפליקציה בעצמי, יחד עם Claude (AI)." } },
       { type: "films", items: [
   { type: "film", src: "video/echo_brand.mp4", poster: "img/echo_brand_poster.jpg", label: { en: "WATCH THE BRAND REEL (SOUND ON)", he: "צפייה בסרטון המיתוג (עם סאונד)" } },
