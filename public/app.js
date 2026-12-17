@@ -38,13 +38,15 @@
   function home(r){
     const L=r.lang;
     const item = (w,i)=>`<a class="item" href="${link(L,'work',w.id)}"><div class="c"><img src="${w.cover}" alt="${esc(w.short[L])}" loading="${i<16?'eager':'lazy'}"></div><span class="t">${esc(w.short[L])}</span></a>`;
+    const LIST=homeCat?WORKS.filter(w=>w.cat===homeCat):WORKS;
     const COLS=8, rows=[];
-    for(let i=0;i<WORKS.length;i+=COLS) rows.push(WORKS.slice(i,i+COLS));
+    for(let i=0;i<LIST.length;i+=COLS) rows.push(LIST.slice(i,i+COLS));
+    const legend=`<nav class="legend">${[{id:'',en:'All',he:'הכל'},...CATS].map(c=>`<button class="${(homeCat||'')===c.id?'on':''}" data-cat="${c.id}">${esc(c[L])}<sup>${c.id?WORKS.filter(w=>w.cat===c.id).length:WORKS.length}</sup></button>`).join('')}</nav>`;
     const strip = rows.map((r,ri)=>`<div class="strip" style="--k:${r.length}">${r.map((w,j)=>item(w,ri*COLS+j)).join('')}</div>`).join('');
-    const cards = WORKS.map((w,i)=>`<a class="card ${w.cardFit==='contain'?'contain':''}" href="${link(L,'work',w.id)}"><img src="${w.card}" alt="" loading="${i<2?'eager':'lazy'}" style="${w.cardPos?'object-position:'+w.cardPos:''}"><span>${esc(w.short[L])}</span></a>`).join('');
+    const cards = LIST.map((w,i)=>`<a class="card ${w.cardFit==='contain'?'contain':''}" href="${link(L,'work',w.id)}"><img src="${w.card}" alt="" loading="${i<2?'eager':'lazy'}" style="${w.cardPos?'object-position:'+w.cardPos:''}"><span>${esc(w.short[L])}</span></a>`).join('');
     return `<main>
-      <div class="strip-wrap"><div class="sel-head">${L==='he'?'עבודות נבחרות':'Selected Works'}<sup>(${WORKS.length})</sup></div><div class="grid-home">${strip}</div></div>
-      <div class="home-mobile"><div class="cards">${cards}</div><a class="about-big" href="${link(L,'about')}">${UI.about[L]}</a></div>
+      <div class="strip-wrap"><div class="sel-head">${legend}</div><div class="grid-home">${strip}</div></div>
+      <div class="home-mobile">${legend}<div class="cards">${cards}</div><a class="about-big" href="${link(L,'about')}">${UI.about[L]}</a></div>
     </main>`;
   }
 
@@ -152,6 +154,7 @@
     </main>`;
   }
 
+  let homeCat='';
   const scrollMem = {};
   let switching = false;
   let last = null;
@@ -172,6 +175,8 @@
   }
 
   function bind(){
+    app.querySelectorAll('.p-hero img,.blk img').forEach(im=>{ const go=()=>{ try{ if(im.naturalWidth/im.naturalHeight>=im.clientWidth/im.clientHeight-0.01) return; const N=24,c=document.createElement('canvas'); c.width=c.height=N; const x=c.getContext('2d'); x.drawImage(im,0,0,N,N); const d=x.getImageData(0,0,N,N).data; const px=[]; for(let y=0;y<N;y++) for(const cx of [0,N-1]){ const k=(y*N+cx)*4; px.push([d[k],d[k+1],d[k+2]]); } const m=[0,1,2].map(q=>px.reduce((a,p)=>a+p[q],0)/px.length); const dev=Math.max(...px.map(p=>Math.abs(p[0]-m[0])+Math.abs(p[1]-m[1])+Math.abs(p[2]-m[2]))); if(dev<30){ im.style.objectFit='contain'; im.style.backgroundColor=`rgb(${m.map(Math.round).join(',')})`; } else im.style.objectFit='cover'; }catch(e){} }; im.complete?go():im.addEventListener('load',go,{once:true}); });
+    app.querySelectorAll('.legend button').forEach(b=>b.addEventListener('click',()=>{ homeCat=b.dataset.cat; render(); }));
     app.querySelectorAll('.strip').forEach(strip=>{
       {
       strip.querySelectorAll('.item').forEach(it=>{

@@ -414,3 +414,23 @@ textarea.st-in{resize:none}
   .rs-row{font-size:14px}.rs-lab{width:120px}.rs-track,.rs-bar{height:12px;border-radius:6px}.rs-n{width:28px;font-size:15px}
   .rs-dec b{font-size:15px}.rs-dec span{font-size:14px}.rs-card p{font-size:15px}
 }
+
+/* 2026-12-17: legend, tighter project text, images fit the screen */
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}
+.legend button{background:none;border:0;padding:0;font:inherit;color:var(--muted);cursor:pointer;transition:color .2s}
+.legend button:hover,.legend button.on{color:var(--ink)}
+.legend button.on{text-decoration:underline;text-underline-offset:4px}
+.legend sup{font-size:9px;margin-inline-start:2px}
+.home-mobile .legend{padding-top:24px;gap:8px 16px;font-size:13px}
+.home-mobile .legend + .cards{padding-top:20px}
+.row{display:block;margin-top:72px;max-width:760px}
+.row .lab{margin-bottom:12px}
+.row .body{max-width:none;justify-self:auto}
+.blk{margin-inline-start:0;margin-inline-end:auto}
+.blk:not(.full) .txt{max-width:760px}
+.p-hero img,.blk.full > img,.blk.full > a > img,.blk:not(.full):not(.pair):not(.row-imgs):not(.half) > img{max-height:calc(100vh - 120px);object-fit:contain}
+.blk.full > img,.blk.full > a > img,.p-hero img{width:100%}
+@media (max-width:820px){
+  .row{margin-top:40px}
+  .p-hero img,.blk img{max-height:none}
+}

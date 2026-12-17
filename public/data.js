@@ -79,9 +79,17 @@ const SITE = {
   }
 };
 
+const CATS = [
+  { id: "apps", en: "Apps", he: "אפליקציות" },
+  { id: "web", en: "Websites", he: "אתרים" },
+  { id: "brand", en: "Branding", he: "מיתוג" },
+  { id: "type", en: "Posters & Type", he: "פוסטרים וטיפוגרפיה" },
+  { id: "illu", en: "Illustration", he: "איור" }
+];
+
 const WORKS = [
   {
-    id: "echo",
+    id: "echo", cat: "apps",
     cover: "img/cover_echo.jpg",
     card: "img/cover_echo.jpg",
     title: { en: "ECHO", he: "ECHO" },
@@ -140,7 +148,7 @@ const WORKS = [
     ]
   },
   {
-    id: "keren",
+    id: "keren", cat: "web",
     cover: "img/cover_keren.jpg",
     card: "img/keren_hero.jpg",
     title: { en: "KEREN OR STUDIO", he: "סטודיו קרן אור" },
@@ -166,7 +174,7 @@ const WORKS = [
     ]
   },
   {
-    id: "sonar",
+    id: "sonar", cat: "web",
     cover: "img/cover_sonar4.jpg",
     card: "img/sonar_hero2.jpg",
     title: { en: "SONAR BAR", he: "סונאר בר" },
@@ -190,7 +198,7 @@ const WORKS = [
     ]
   },
   {
-    id: "barre",
+    id: "barre", cat: "web",
     cover: "img/cover_barre.jpg",
     card: "img/cover_barre.jpg",
     title: { en: "BARRE DANCE RETREAT", he: "Barre Dance - ריטריט ערב" },
@@ -210,7 +218,7 @@ const WORKS = [
     blocks: []
   },
   {
-    id: "body",
+    id: "body", cat: "brand",
     cover: "img/body_stack.jpg",
     card: "img/body_stack.jpg",
     cardFit: "contain",
@@ -242,7 +250,7 @@ const WORKS = [
     ]
   },
   {
-    id: "blond",
+    id: "blond", cat: "brand",
     cover: "img/cover_blond.jpg",
     card: "img/cover_blond.jpg",
     title: { en: "BLOND - FRANK OCEAN", he: "בלונד - פרנק אושן" },
@@ -267,7 +275,7 @@ const WORKS = [
     ]
   },
   {
-    id: "cinema",
+    id: "cinema", cat: "apps",
     cover: "img/cover_cinema.jpg",
     card: "img/cover_cinema.jpg",
     cardPos: "50% 2%",
@@ -292,7 +300,7 @@ const WORKS = [
     ]
   },
   {
-    id: "shabbat",
+    id: "shabbat", cat: "web",
     cover: "img/cover_shabbat2.jpg",
     card: "img/shabbat_laptop.jpg",
     cardPos: "50% 55%",
@@ -316,7 +324,7 @@ const WORKS = [
     ]
   },
   {
-    id: "sticker",
+    id: "sticker", cat: "brand",
     cover: "img/cover_sticker.jpg",
     card: "img/sticker_angle.jpg",
     title: { en: "BRANDING STICKER MAKER", he: "Branding Sticker Maker" },
@@ -340,7 +348,7 @@ const WORKS = [
     ]
   },
   {
-    id: "window",
+    id: "window", cat: "illu",
     cover: "img/window_hero.jpg",
     card: "img/window_hero.jpg",
     title: { en: "THE VIEW FROM MY WINDOW", he: "הנוף מהחלון שלי" },
@@ -364,7 +372,7 @@ const WORKS = [
     ]
   },
   {
-    id: "dad",
+    id: "dad", cat: "illu",
     cover: "img/cover_aba4.jpg",
     card: "img/card_aba4.jpg",
     title: { en: "DAD AND ME", he: "אבא ואני" },
@@ -387,7 +395,7 @@ const WORKS = [
     ]
   },
   {
-    id: "sixzeros",
+    id: "sixzeros", cat: "type",
     cover: "img/cover_sixzeros.jpg",
     card: "img/cover_sixzeros.jpg",
     title: { en: "SIX ZEROS - TYPE HIERARCHY", he: "שישה אפסים - היררכיה טיפוגרפית" },
@@ -408,7 +416,7 @@ const WORKS = [
     blocks: []
   },
   {
-    id: "salon",
+    id: "salon", cat: "type",
     cover: "img/cover_salon.jpg",
     card: "img/cover_salon.jpg",
     title: { en: "SALON TOOLS - BAUHAUS", he: "כלי ספרית - באוהאוס" },
@@ -429,7 +437,7 @@ const WORKS = [
     blocks: []
   },
   {
-    id: "poster3d",
+    id: "poster3d", cat: "type",
     cover: "img/cover_poster3d.jpg",
     card: "img/cover_poster3d.jpg",
     title: { en: "3D POSTER - MÜLLER-BROCKMANN", he: "פוסטר תלת-ממדי - מילר-ברוקמן" },
