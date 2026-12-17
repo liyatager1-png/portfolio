@@ -446,4 +446,5 @@ textarea.st-in{resize:none}
 /* 2026-12-18: filter keeps layout */
 .item{transition:width .5s cubic-bezier(.4,0,.2,1),opacity .3s}
 .item.dim{opacity:.12}
-.card.dim{display:none}
+.card{transition:opacity .3s}
+.card.dim{opacity:.18;order:1}

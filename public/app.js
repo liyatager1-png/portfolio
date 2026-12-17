@@ -177,7 +177,7 @@
   function bind(){
     app.querySelectorAll('.p-hero img,.blk img').forEach(im=>{ const go=()=>{ try{ if(im.naturalWidth/im.naturalHeight>=im.clientWidth/im.clientHeight-0.01) return; const N=24,c=document.createElement('canvas'); c.width=c.height=N; const x=c.getContext('2d'); x.drawImage(im,0,0,N,N); const d=x.getImageData(0,0,N,N).data; const px=[]; for(let y=0;y<N;y++) for(const cx of [0,N-1]){ const k=(y*N+cx)*4; px.push([d[k],d[k+1],d[k+2]]); } const m=[0,1,2].map(q=>px.reduce((a,p)=>a+p[q],0)/px.length); const dev=Math.max(...px.map(p=>Math.abs(p[0]-m[0])+Math.abs(p[1]-m[1])+Math.abs(p[2]-m[2]))); if(dev<30){ im.style.objectFit='contain'; im.style.backgroundColor=`rgb(${m.map(Math.round).join(',')})`; } else im.style.objectFit='cover'; }catch(e){} }; im.complete?go():im.addEventListener('load',go,{once:true}); });
     const applyCat=()=>{ const m=app.querySelector('main'); if(!m) return; m.classList.toggle('filtered',!!homeCat); m.querySelectorAll('[data-cat]').forEach(e=>{ if(e.tagName==='BUTTON') e.classList.toggle('on',(e.dataset.cat||'')===homeCat); else e.classList.toggle('dim',!!homeCat&&e.dataset.cat!==homeCat); }); };
-    app.querySelectorAll('.legend button').forEach(b=>b.addEventListener('click',()=>{ homeCat=b.dataset.cat; applyCat(); }));
+    app.querySelectorAll('.legend button').forEach(b=>b.addEventListener('click',()=>{ homeCat=b.dataset.cat; applyCat(); const c=app.querySelector('.home-mobile .cards'); if(c&&c.offsetParent&&homeCat){ const t=c.getBoundingClientRect().top+window.scrollY-110; if(window.scrollY>t) window.scrollTo({top:t,behavior:'smooth'}); } }));
     applyCat();
     app.querySelectorAll('.strip').forEach(strip=>{
       {
