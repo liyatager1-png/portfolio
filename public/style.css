@@ -434,3 +434,11 @@ textarea.st-in{resize:none}
   .row{margin-top:40px}
   .p-hero img,.blk img{max-height:none}
 }
+/* 2026-12-17b: legend as round pills */
+.legend{gap:8px}
+.legend button{border:1px solid var(--ink);border-radius:999px;padding:7px 14px;color:var(--ink);font-size:13px;line-height:1;text-decoration:none!important;transition:background .2s,color .2s}
+.legend button:hover{background:rgba(0,0,0,.06)}
+.legend button.on{background:var(--ink);color:#FEF9F5}
+.legend sup{font-size:9px;opacity:.6}
+.home-mobile .legend{gap:6px}
+.home-mobile .legend button{padding:7px 12px;font-size:12px}
