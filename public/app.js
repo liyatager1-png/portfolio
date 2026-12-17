@@ -41,7 +41,7 @@
     const LIST=homeCat?WORKS.filter(w=>w.cat===homeCat):WORKS;
     const COLS=8, rows=[];
     for(let i=0;i<LIST.length;i+=COLS) rows.push(LIST.slice(i,i+COLS));
-    const legend=`<nav class="legend">${[{id:'',en:'All',he:'הכל'},...CATS].map(c=>`<button class="${(homeCat||'')===c.id?'on':''}" data-cat="${c.id}">${esc(c[L])}<sup>${c.id?WORKS.filter(w=>w.cat===c.id).length:WORKS.length}</sup></button>`).join('')}</nav>`;
+    const legend=`<nav class="legend">${[{id:'',en:'All',he:'הכל'},...CATS].map(c=>`<button class="${(homeCat||'')===c.id?'on':''}" data-cat="${c.id}">${esc(c[L])}</button>`).join('')}</nav>`;
     const strip = rows.map((r,ri)=>`<div class="strip" style="--k:${r.length}">${r.map((w,j)=>item(w,ri*COLS+j)).join('')}</div>`).join('');
     const cards = LIST.map((w,i)=>`<a class="card ${w.cardFit==='contain'?'contain':''}" href="${link(L,'work',w.id)}"><img src="${w.card}" alt="" loading="${i<2?'eager':'lazy'}" style="${w.cardPos?'object-position:'+w.cardPos:''}"><span>${esc(w.short[L])}</span></a>`).join('');
     return `<main>
