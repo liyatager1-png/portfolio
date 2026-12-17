@@ -449,3 +449,6 @@ textarea.st-in{resize:none}
 .card{transition:opacity .3s}
 .card.dim{opacity:.18;order:1}
 .home-mobile .legend button{flex:1 1 auto;text-align:center;padding:9px 10px}
+.home-mobile .legend{gap:6px 5px}
+.home-mobile .legend button{padding:9px 7px;white-space:nowrap}
+.home-mobile .legend button:first-child{flex-basis:100%}
