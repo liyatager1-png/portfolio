@@ -373,8 +373,8 @@ const WORKS = [
   },
   {
     id: "dad", cat: "illu",
-    cover: "img/cover_aba4.jpg",
-    card: "img/card_aba4.jpg",
+    cover: "img/cover_aba5.jpg",
+    card: "img/aba_mock1.jpg",
     title: { en: "DAD AND ME", he: "אבא ואני" },
     short: { en: "DAD AND ME", he: "אבא ואני" },
     subtitle: { en: "On our shared drives every morning, we get to spend time together", he: "בנסיעות המשותפות כל בוקר, אנו זוכים להעביר זמן ביחד" },
